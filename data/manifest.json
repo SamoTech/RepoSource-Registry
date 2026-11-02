@@ -2,12 +2,12 @@
   "dataset": "RepoSource Registry",
   "dataset_version": "1.0.0",
   "schema_version": "1.1.0",
-  "generated_at": "2026-10-26T07:53:55Z",
+  "generated_at": "2026-11-02T09:37:34Z",
   "source": "github-public-api",
   "inclusion_policy": {
     "minimum_stars": 2000
   },
-  "repository_count": 33831,
+  "repository_count": 33970,
   "languages": [
     "ActionScript",
     "Adblock Filter List",
@@ -33,6 +33,7 @@
     "Blade",
     "BlitzBasic",
     "Boo",
+    "Brainfuck",
     "C",
     "C#",
     "C++",
@@ -235,24 +236,24 @@
   ],
   "files": {
     "data/repositories.json": {
-      "bytes": 41190896,
-      "sha256": "e5224696f033da6275f46add9726dacd9d5a8b4eaf51d251832bec7b3fae2742"
+      "bytes": 41371275,
+      "sha256": "4b40bc17b5aefb7c6fac9e59c8550e1cc029c52620921c00e44b87338006c593"
     },
     "data/repositories.csv": {
-      "bytes": 18471944,
-      "sha256": "5ef5b308bef07c3957d1523b4262155581e60fcf8832f70e68d1590f287217cb"
+      "bytes": 18556892,
+      "sha256": "229c1ffbacf6c92275c354311559725a44317acaf994e8b871d1f9f9e7c88ddc"
     },
     "data/statistics.json": {
-      "bytes": 5029,
-      "sha256": "b17c1c27d2ce14d1a47a4b8b26f61886875515ac301dc117155503d3e10327e4"
+      "bytes": 5051,
+      "sha256": "faca516173783c6c5209d37a223adc4a9aef1649ec0335c7d523130b00ba22f8"
     },
     "data/changes.json": {
-      "bytes": 734689,
-      "sha256": "f18b8075120eb02124e4adb94de2f1feb8392597a9c94c088b1152263eda458a"
+      "bytes": 677057,
+      "sha256": "71f691ff3e109fea0e987836d3ba0e607d24d485e0ecb87f795d2033f71e82ae"
     },
     "data/sync.json": {
-      "bytes": 467,
-      "sha256": "ca3c0f16d8dcaf975fcb138a63750979da5b1d5f66f8932524a1c63cfd2614fe"
+      "bytes": 466,
+      "sha256": "0d8a50d04eb7f6ac62a95bc8cbef26a4971c05edfc200e4a172704a70c569660"
     },
     "schema/repository.schema.json": {
       "bytes": 2063,
