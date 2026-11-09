@@ -2,12 +2,12 @@
   "dataset": "RepoSource Registry",
   "dataset_version": "1.0.0",
   "schema_version": "1.1.0",
-  "generated_at": "2026-11-02T09:37:34Z",
+  "generated_at": "2026-11-09T09:55:12Z",
   "source": "github-public-api",
   "inclusion_policy": {
     "minimum_stars": 2000
   },
-  "repository_count": 33970,
+  "repository_count": 34078,
   "languages": [
     "ActionScript",
     "Adblock Filter List",
@@ -33,7 +33,6 @@
     "Blade",
     "BlitzBasic",
     "Boo",
-    "Brainfuck",
     "C",
     "C#",
     "C++",
@@ -114,8 +113,8 @@
     "Makefile",
     "Markdown",
     "Mathematica",
-    "MATLAB",
     "Matlab",
+    "MATLAB",
     "MDX",
     "Mermaid",
     "Meson",
@@ -236,24 +235,24 @@
   ],
   "files": {
     "data/repositories.json": {
-      "bytes": 41371275,
-      "sha256": "4b40bc17b5aefb7c6fac9e59c8550e1cc029c52620921c00e44b87338006c593"
+      "bytes": 41517508,
+      "sha256": "c65987f825d1d4742033921ac3f0373a23003754afe7304382e1cf87bd17c5d0"
     },
     "data/repositories.csv": {
-      "bytes": 18556892,
-      "sha256": "229c1ffbacf6c92275c354311559725a44317acaf994e8b871d1f9f9e7c88ddc"
+      "bytes": 18628202,
+      "sha256": "ce5170d14049b73aa88602f84bf2caed4452cd339312d1bdf5a6f4d54a014915"
     },
     "data/statistics.json": {
-      "bytes": 5051,
-      "sha256": "faca516173783c6c5209d37a223adc4a9aef1649ec0335c7d523130b00ba22f8"
+      "bytes": 5031,
+      "sha256": "1d2ddc52fcc203f15d39b0db9bfc0e0a258691371e8a0464807f83adb164a617"
     },
     "data/changes.json": {
-      "bytes": 677057,
-      "sha256": "71f691ff3e109fea0e987836d3ba0e607d24d485e0ecb87f795d2033f71e82ae"
+      "bytes": 653717,
+      "sha256": "c1c4a41cb93084de8d37d98eb9bc9ee86aebc92c0cc5c8eaacf8263fb8acd637"
     },
     "data/sync.json": {
-      "bytes": 466,
-      "sha256": "0d8a50d04eb7f6ac62a95bc8cbef26a4971c05edfc200e4a172704a70c569660"
+      "bytes": 467,
+      "sha256": "203310bc9b56af468982d1ad37558c5602966d2cca3a01848ba313a22fd82f5b"
     },
     "schema/repository.schema.json": {
       "bytes": 2063,
