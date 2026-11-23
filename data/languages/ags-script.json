@@ -10,9 +10,9 @@
       "html_url": "https://github.com/walidshaari/Certified-Kubernetes-Security-Specialist",
       "api_url": "https://api.github.com/repos/walidshaari/Certified-Kubernetes-Security-Specialist",
       "description": "Curated resources help you prepare for the CNCF/Linux Foundation CKS 2021 \"Kubernetes Certified Security Specialist\" Certification exam.  Please provide feedback or requests by raising issues, or making a pull request. All feedback for improvements are welcome. thank you.",
-      "stars": 2139,
+      "stars": 2135,
       "forks": 560,
-      "watchers": 2139,
+      "watchers": 2135,
       "open_issues": 1,
       "primary_language": "AGS Script",
       "topics": [
@@ -42,13 +42,13 @@
       "archived": false,
       "fork": false,
       "created_at": "2020-08-19T10:11:54Z",
-      "updated_at": "2026-11-05T09:42:58Z",
+      "updated_at": "2026-11-19T21:57:03Z",
       "pushed_at": "2026-03-14T00:46:44Z",
-      "indexed_at": "2026-11-16T09:53:52Z",
+      "indexed_at": "2026-11-23T10:53:58Z",
       "source": "github-public-api",
       "dataset_version": "1.0.0",
       "schema_version": "1.1.0",
-      "source_updated_at": "2026-11-05T09:42:58Z",
+      "source_updated_at": "2026-11-19T21:57:03Z",
       "categories": [
         "devops",
         "security"

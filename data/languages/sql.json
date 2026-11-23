@@ -10,9 +10,9 @@
       "html_url": "https://github.com/ben-nour/SQL-tips-and-tricks",
       "api_url": "https://api.github.com/repos/ben-nour/SQL-tips-and-tricks",
       "description": "SQL tips and tricks",
-      "stars": 2311,
+      "stars": 2309,
       "forks": 109,
-      "watchers": 2311,
+      "watchers": 2309,
       "open_issues": 2,
       "primary_language": "SQL",
       "topics": [
@@ -28,13 +28,13 @@
       "archived": false,
       "fork": false,
       "created_at": "2024-09-19T05:29:04Z",
-      "updated_at": "2026-11-06T09:09:58Z",
+      "updated_at": "2026-11-20T19:13:39Z",
       "pushed_at": "2025-11-23T09:17:14Z",
-      "indexed_at": "2026-11-16T09:53:52Z",
+      "indexed_at": "2026-11-23T10:53:58Z",
       "source": "github-public-api",
       "dataset_version": "1.0.0",
       "schema_version": "1.1.0",
-      "source_updated_at": "2026-11-06T09:09:58Z",
+      "source_updated_at": "2026-11-20T19:13:39Z",
       "categories": [
         "database"
       ],
