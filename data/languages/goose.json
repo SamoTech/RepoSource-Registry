@@ -1,0 +1,36 @@
+{
+  "language": "Goose",
+  "repository_count": 1,
+  "repositories": [
+    {
+      "repository_id": 1351748923,
+      "full_name": "aardappel/goose",
+      "owner": "aardappel",
+      "name": "goose",
+      "html_url": "https://github.com/aardappel/goose",
+      "api_url": "https://api.github.com/repos/aardappel/goose",
+      "description": "The Goose Programming Language",
+      "stars": 4060,
+      "forks": 217,
+      "watchers": 4060,
+      "open_issues": 55,
+      "primary_language": "Goose",
+      "topics": [],
+      "license": "Apache-2.0",
+      "default_branch": "master",
+      "archived": false,
+      "fork": false,
+      "created_at": "2026-08-30T21:10:01Z",
+      "updated_at": "2026-12-07T11:24:02Z",
+      "pushed_at": "2026-12-07T00:27:02Z",
+      "indexed_at": "2026-12-07T11:44:44Z",
+      "source": "github-public-api",
+      "dataset_version": "1.0.0",
+      "schema_version": "1.1.0",
+      "source_updated_at": "2026-12-07T11:24:02Z",
+      "categories": [],
+      "popularity_band": "2k+",
+      "activity_status": "active"
+    }
+  ]
+}
