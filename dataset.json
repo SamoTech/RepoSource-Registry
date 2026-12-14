@@ -6,7 +6,7 @@
   "url": "https://github.com/SamoTech/RepoSource-Registry",
   "sameAs": "https://github.com/SamoTech/RepoSource-Registry",
   "version": "1.0.0",
-  "dateModified": "2026-12-07T11:44:44Z",
+  "dateModified": "2026-12-14T17:39:45Z",
   "license": "https://opensource.org/licenses/MIT",
   "isBasedOn": "https://docs.github.com/en/rest/search/search#search-repositories",
   "keywords": [
@@ -37,8 +37,8 @@
   "schema": "https://github.com/SamoTech/RepoSource-Registry/blob/main/schema/repository.schema.json",
   "provenance": {
     "source": "github-public-api",
-    "repositoryCount": 34487,
-    "generatedAt": "2026-12-07T11:44:44Z"
+    "repositoryCount": 34591,
+    "generatedAt": "2026-12-14T17:39:45Z"
   },
   "derivedFields": [
     "categories",

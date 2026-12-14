@@ -2,12 +2,12 @@
   "dataset": "RepoSource Registry",
   "dataset_version": "1.0.0",
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-07T11:44:44Z",
+  "generated_at": "2026-12-14T17:39:45Z",
   "source": "github-public-api",
   "inclusion_policy": {
     "minimum_stars": 2000
   },
-  "repository_count": 34487,
+  "repository_count": 34591,
   "languages": [
     "ActionScript",
     "Adblock Filter List",
@@ -115,8 +115,8 @@
     "Makefile",
     "Markdown",
     "Mathematica",
-    "Matlab",
     "MATLAB",
+    "Matlab",
     "MDX",
     "Mermaid",
     "Meson",
@@ -207,8 +207,8 @@
     "VBScript",
     "Verilog",
     "VHDL",
-    "Vim Script",
     "Vim script",
+    "Vim Script",
     "Vim Snippet",
     "VimL",
     "Visual Basic",
@@ -237,24 +237,24 @@
   ],
   "files": {
     "data/repositories.json": {
-      "bytes": 42086480,
-      "sha256": "9c5558aebc2a4b46aa06872cea171011eed75eedac1decc3614be561f5a053b3"
+      "bytes": 42231884,
+      "sha256": "77dc64f26c7ab7272bded94ee8f423f852a80e316589c29ce81c1f4e5e8aacb8"
     },
     "data/repositories.csv": {
-      "bytes": 18908873,
-      "sha256": "a0af23d6824f2aa6e86979d74b78f2f859978595dc8291cba143ce8b04855ac8"
+      "bytes": 18981237,
+      "sha256": "004f8b8a4ed3fa209e241f308f783d020dd74f1de35d0887db23b13b4c879a64"
     },
     "data/statistics.json": {
       "bytes": 5076,
-      "sha256": "a513d7dd6b656b440b5a7455d6e9251ee0e0d4a09b80c5177be279b54309ac2c"
+      "sha256": "2bb57d4d6f3b256196bf1cd47e0ca937189f58c4313a980d3827038eef95cb1a"
     },
     "data/changes.json": {
-      "bytes": 675746,
-      "sha256": "6c8a9e316783ed75bfb7f12502b9af28a03a7ccd96efa14eb573c7930c38cc6b"
+      "bytes": 671456,
+      "sha256": "2e52849ff6b79e2eaf5f051c6a416f467b0efed26327df8bb30e3a98bfd26aab"
     },
     "data/sync.json": {
       "bytes": 467,
-      "sha256": "3b4349c716fb1ecd26dabf497ab34fafb5452237ae5f4dbb5abaded8296cbd87"
+      "sha256": "9f64cf52e17333e5862245e4519a5c974693b07762edecc31d0c5a99691f9539"
     },
     "schema/repository.schema.json": {
       "bytes": 2063,
