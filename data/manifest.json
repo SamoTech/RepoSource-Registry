@@ -2,12 +2,12 @@
   "dataset": "RepoSource Registry",
   "dataset_version": "1.0.0",
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-14T17:39:45Z",
+  "generated_at": "2026-12-21T09:07:36Z",
   "source": "github-public-api",
   "inclusion_policy": {
     "minimum_stars": 2000
   },
-  "repository_count": 34591,
+  "repository_count": 34690,
   "languages": [
     "ActionScript",
     "Adblock Filter List",
@@ -115,8 +115,8 @@
     "Makefile",
     "Markdown",
     "Mathematica",
-    "MATLAB",
     "Matlab",
+    "MATLAB",
     "MDX",
     "Mermaid",
     "Meson",
@@ -207,8 +207,8 @@
     "VBScript",
     "Verilog",
     "VHDL",
-    "Vim script",
     "Vim Script",
+    "Vim script",
     "Vim Snippet",
     "VimL",
     "Visual Basic",
@@ -223,6 +223,7 @@
     "XSLT",
     "YAML",
     "YARA",
+    "Zeek",
     "Zig",
     "ZIL"
   ],
@@ -237,24 +238,24 @@
   ],
   "files": {
     "data/repositories.json": {
-      "bytes": 42231884,
-      "sha256": "77dc64f26c7ab7272bded94ee8f423f852a80e316589c29ce81c1f4e5e8aacb8"
+      "bytes": 42367664,
+      "sha256": "32caba6b145264b81389f7337098cef609c0f8aa6543ace953aabf7be069e515"
     },
     "data/repositories.csv": {
-      "bytes": 18981237,
-      "sha256": "004f8b8a4ed3fa209e241f308f783d020dd74f1de35d0887db23b13b4c879a64"
+      "bytes": 19047714,
+      "sha256": "8f206c9d32f98783dc073eec0f0a4a3e65c0c2926569ada1c11253768a1a3ac6"
     },
     "data/statistics.json": {
-      "bytes": 5076,
-      "sha256": "2bb57d4d6f3b256196bf1cd47e0ca937189f58c4313a980d3827038eef95cb1a"
+      "bytes": 5094,
+      "sha256": "9ca422c029acdf4f7418f5a2e4699cfbd7ca4ba8a613d5cbbce98af3088c0d2f"
     },
     "data/changes.json": {
-      "bytes": 671456,
-      "sha256": "2e52849ff6b79e2eaf5f051c6a416f467b0efed26327df8bb30e3a98bfd26aab"
+      "bytes": 646446,
+      "sha256": "943dba0a8a61be6783e5cd989b58053085a35f4785a0b7d29d9668e35b1421ea"
     },
     "data/sync.json": {
       "bytes": 467,
-      "sha256": "9f64cf52e17333e5862245e4519a5c974693b07762edecc31d0c5a99691f9539"
+      "sha256": "24454edaf17bb018bfe182b8a1b185a28652046c9a15263e1b0803fef4545124"
     },
     "schema/repository.schema.json": {
       "bytes": 2063,

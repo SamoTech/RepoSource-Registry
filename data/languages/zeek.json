@@ -1,0 +1,49 @@
+{
+  "language": "Zeek",
+  "repository_count": 1,
+  "repositories": [
+    {
+      "repository_id": 695203140,
+      "full_name": "FoxIO-LLC/ja4",
+      "owner": "FoxIO-LLC",
+      "name": "ja4",
+      "html_url": "https://github.com/FoxIO-LLC/ja4",
+      "api_url": "https://api.github.com/repos/FoxIO-LLC/ja4",
+      "description": "JA4+ is a suite of network fingerprinting standards",
+      "stars": 2216,
+      "forks": 192,
+      "watchers": 2216,
+      "open_issues": 14,
+      "primary_language": "Zeek",
+      "topics": [
+        "cybersecurity",
+        "ja3",
+        "ja3-fingerprint",
+        "ja4",
+        "ja4-fingerprint",
+        "ja4h",
+        "ja4x",
+        "jarm",
+        "network-analysis",
+        "network-forensics"
+      ],
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "archived": false,
+      "fork": false,
+      "created_at": "2023-09-22T15:22:46Z",
+      "updated_at": "2026-12-21T05:24:03Z",
+      "pushed_at": "2026-12-17T13:04:16Z",
+      "indexed_at": "2026-12-21T09:07:36Z",
+      "source": "github-public-api",
+      "dataset_version": "1.0.0",
+      "schema_version": "1.1.0",
+      "source_updated_at": "2026-12-21T05:24:03Z",
+      "categories": [
+        "security"
+      ],
+      "popularity_band": "2k+",
+      "activity_status": "active"
+    }
+  ]
+}
