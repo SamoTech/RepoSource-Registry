@@ -2,12 +2,12 @@
   "dataset": "RepoSource Registry",
   "dataset_version": "1.0.0",
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-21T09:07:36Z",
+  "generated_at": "2026-12-23T03:47:15Z",
   "source": "github-public-api",
   "inclusion_policy": {
     "minimum_stars": 2000
   },
-  "repository_count": 34690,
+  "repository_count": 34731,
   "languages": [
     "ActionScript",
     "Adblock Filter List",
@@ -196,7 +196,6 @@
     "TeX",
     "Text",
     "Thrift",
-    "Tree-sitter Query",
     "TSQL",
     "Twig",
     "TypeScript",
@@ -207,8 +206,8 @@
     "VBScript",
     "Verilog",
     "VHDL",
-    "Vim Script",
     "Vim script",
+    "Vim Script",
     "Vim Snippet",
     "VimL",
     "Visual Basic",
@@ -238,24 +237,24 @@
   ],
   "files": {
     "data/repositories.json": {
-      "bytes": 42367664,
-      "sha256": "32caba6b145264b81389f7337098cef609c0f8aa6543ace953aabf7be069e515"
+      "bytes": 42428459,
+      "sha256": "2ee926318c73046f9be954a8c7ab599735c81d1a15fecdb3448aed737e91b5d8"
     },
     "data/repositories.csv": {
-      "bytes": 19047714,
-      "sha256": "8f206c9d32f98783dc073eec0f0a4a3e65c0c2926569ada1c11253768a1a3ac6"
+      "bytes": 19078958,
+      "sha256": "16ffe253b877ff582a2ed563e01b95194690644bb49d32e90c90043f4cbdd47a"
     },
     "data/statistics.json": {
-      "bytes": 5094,
-      "sha256": "9ca422c029acdf4f7418f5a2e4699cfbd7ca4ba8a613d5cbbce98af3088c0d2f"
+      "bytes": 5064,
+      "sha256": "d78572edf798bf44a1bed59e3a56cee93a11b083ea2cc842b0844bfcd8d1116e"
     },
     "data/changes.json": {
-      "bytes": 646446,
-      "sha256": "943dba0a8a61be6783e5cd989b58053085a35f4785a0b7d29d9668e35b1421ea"
+      "bytes": 450650,
+      "sha256": "9c375955e32304b2053165c48b49c28b38c53c94ba06d1d2a1ad1f7422b6d34b"
     },
     "data/sync.json": {
-      "bytes": 467,
-      "sha256": "24454edaf17bb018bfe182b8a1b185a28652046c9a15263e1b0803fef4545124"
+      "bytes": 465,
+      "sha256": "be15752cb758b0122277327f3eba6954d1c4fc5f3d8e15a64dbb7d590f8ed090"
     },
     "schema/repository.schema.json": {
       "bytes": 2063,

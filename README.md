@@ -9,19 +9,19 @@ RepoSource Registry is a derived, periodically synchronized registry of public G
 
 ## Current dataset
 
-The current published snapshot was generated from GitHub public repository metadata on **2026-12-21T09:07:36Z**.
+The current published snapshot was generated from GitHub public repository metadata on **2026-12-23T03:47:15Z**.
 
 | Metric | Value |
 |---|---:|
-| Indexed repositories | **34,690** |
+| Indexed repositories | **34,731** |
 | Minimum stars | **2,000+** |
-| Languages represented | **217** |
+| Languages represented | **216** |
 | Derived categories | **7** |
-| Archived repositories | **2,661** |
+| Archived repositories | **2,668** |
 | Repositories without a primary language | **2,791** |
-| Repositories without a description | **642** |
-| Star range | **2,000–570,249** |
-| Median stars | **3,909** |
+| Repositories without a description | **641** |
+| Star range | **2,000–570,607** |
+| Median stars | **3,908** |
 | Dataset version | **1.0.0** |
 | Schema version | **1.1.0** |
 | Source | **GitHub public API** |
@@ -63,41 +63,41 @@ curl -L https://raw.githubusercontent.com/SamoTech/RepoSource-Registry/main/data
 
 | # | Repository | Stars | Language |
 |---:|---|---:|---|
-| 1 | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 570,249 | Markdown |
-| 2 | [sindresorhus/awesome](https://github.com/sindresorhus/awesome) | 556,079 | No declared language |
-| 3 | [morluto/rea](https://github.com/morluto/rea) | 506,102 | TypeScript |
-| 4 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 505,738 | Python |
-| 5 | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 460,435 | TypeScript |
-| 6 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 404,056 | Python |
-| 7 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396,553 | TypeScript |
-| 8 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 380,925 | Python |
-| 9 | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | 374,207 | TypeScript |
-| 10 | [jwasham/coding-interview-university](https://github.com/jwasham/coding-interview-university) | 365,913 | No declared language |
+| 1 | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 570,607 | Markdown |
+| 2 | [sindresorhus/awesome](https://github.com/sindresorhus/awesome) | 557,000 | No declared language |
+| 3 | [morluto/rea](https://github.com/morluto/rea) | 508,054 | TypeScript |
+| 4 | [public-apis/public-apis](https://github.com/public-apis/public-apis) | 505,977 | Python |
+| 5 | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 460,507 | TypeScript |
+| 6 | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | 404,207 | Python |
+| 7 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396,638 | TypeScript |
+| 8 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | 381,197 | Python |
+| 9 | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | 374,399 | TypeScript |
+| 10 | [jwasham/coding-interview-university](https://github.com/jwasham/coding-interview-university) | 366,041 | No declared language |
 
 ## Language discovery
 
-The dataset contains **217 distinct primary-language values**. Every language has a machine-readable partition under [`data/languages/`](data/languages/).
+The dataset contains **216 distinct primary-language values**. Every language has a machine-readable partition under [`data/languages/`](data/languages/).
 
 | Language | Repositories |
 |---|---:|
-| **Python** | 6,266 |
-| **JavaScript** | 4,091 |
-| **TypeScript** | 3,916 |
+| **Python** | 6,277 |
+| **JavaScript** | 4,096 |
+| **TypeScript** | 3,921 |
 | **No declared language** | 2,791 |
 | **Go** | 2,388 |
 | **Java** | 1,955 |
-| **C++** | 1,776 |
-| **Rust** | 1,455 |
-| **C** | 1,248 |
-| **C#** | 962 |
+| **C++** | 1,781 |
+| **Rust** | 1,461 |
+| **C** | 1,251 |
+| **C#** | 963 |
 | **Shell** | 799 |
 | **PHP** | 759 |
-| **HTML** | 744 |
-| **Swift** | 728 |
+| **HTML** | 745 |
+| **Swift** | 731 |
 | **Jupyter Notebook** | 727 |
-| **Kotlin** | 537 |
+| **Kotlin** | 540 |
 | **Ruby** | 483 |
-| **Objective-C** | 428 |
+| **Objective-C** | 427 |
 | **CSS** | 286 |
 | **Dart** | 224 |
 
@@ -109,13 +109,13 @@ RepoSource Registry derives category views from GitHub repository topics using t
 
 | Category | Repositories |
 |---|---:|
-| **ai** | 2,966 |
-| **web** | 2,119 |
-| **devops** | 1,289 |
-| **developer-tools** | 1,031 |
-| **database** | 936 |
-| **security** | 930 |
-| **networking** | 521 |
+| **ai** | 2,968 |
+| **web** | 2,121 |
+| **devops** | 1,291 |
+| **developer-tools** | 1,037 |
+| **database** | 938 |
+| **security** | 933 |
+| **networking** | 523 |
 
 Machine-readable category partitions are under [`data/categories/`](data/categories/).
 

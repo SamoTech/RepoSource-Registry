@@ -2,45 +2,45 @@
 
 This catalog is generated from `data/statistics.json`. It provides compact discovery views without creating thousands of Markdown pages.
 
-Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars: **2,000+**.
+Snapshot: **2026-12-23T03:47:15Z** · repositories: **34,731** · minimum stars: **2,000+**.
 
 ## Languages
 
 | Language | Repositories | Machine-readable partition |
 |---|---:|---|
-| **Python** | 6,266 | [`data/languages/python.json`](../data/languages/python.json) |
-| **JavaScript** | 4,091 | [`data/languages/javascript.json`](../data/languages/javascript.json) |
-| **TypeScript** | 3,916 | [`data/languages/typescript.json`](../data/languages/typescript.json) |
+| **Python** | 6,277 | [`data/languages/python.json`](../data/languages/python.json) |
+| **JavaScript** | 4,096 | [`data/languages/javascript.json`](../data/languages/javascript.json) |
+| **TypeScript** | 3,921 | [`data/languages/typescript.json`](../data/languages/typescript.json) |
 | **No declared language** | 2,791 | [`data/languages/no-declared-language.json`](../data/languages/no-declared-language.json) |
 | **Go** | 2,388 | [`data/languages/go.json`](../data/languages/go.json) |
 | **Java** | 1,955 | [`data/languages/java.json`](../data/languages/java.json) |
-| **C++** | 1,776 | [`data/languages/c.json`](../data/languages/c.json) |
-| **Rust** | 1,455 | [`data/languages/rust.json`](../data/languages/rust.json) |
-| **C** | 1,248 | [`data/languages/c-2.json`](../data/languages/c-2.json) |
-| **C#** | 962 | [`data/languages/c-3.json`](../data/languages/c-3.json) |
+| **C++** | 1,781 | [`data/languages/c.json`](../data/languages/c.json) |
+| **Rust** | 1,461 | [`data/languages/rust.json`](../data/languages/rust.json) |
+| **C** | 1,251 | [`data/languages/c-2.json`](../data/languages/c-2.json) |
+| **C#** | 963 | [`data/languages/c-3.json`](../data/languages/c-3.json) |
 | **Shell** | 799 | [`data/languages/shell.json`](../data/languages/shell.json) |
 | **PHP** | 759 | [`data/languages/php.json`](../data/languages/php.json) |
-| **HTML** | 744 | [`data/languages/html.json`](../data/languages/html.json) |
-| **Swift** | 728 | [`data/languages/swift.json`](../data/languages/swift.json) |
+| **HTML** | 745 | [`data/languages/html.json`](../data/languages/html.json) |
+| **Swift** | 731 | [`data/languages/swift.json`](../data/languages/swift.json) |
 | **Jupyter Notebook** | 727 | [`data/languages/jupyter-notebook.json`](../data/languages/jupyter-notebook.json) |
-| **Kotlin** | 537 | [`data/languages/kotlin.json`](../data/languages/kotlin.json) |
+| **Kotlin** | 540 | [`data/languages/kotlin.json`](../data/languages/kotlin.json) |
 | **Ruby** | 483 | [`data/languages/ruby.json`](../data/languages/ruby.json) |
-| **Objective-C** | 428 | [`data/languages/objective-c.json`](../data/languages/objective-c.json) |
+| **Objective-C** | 427 | [`data/languages/objective-c.json`](../data/languages/objective-c.json) |
 | **CSS** | 286 | [`data/languages/css.json`](../data/languages/css.json) |
 | **Dart** | 224 | [`data/languages/dart.json`](../data/languages/dart.json) |
 | **Vue** | 212 | [`data/languages/vue.json`](../data/languages/vue.json) |
-| **Lua** | 195 | [`data/languages/lua.json`](../data/languages/lua.json) |
+| **Lua** | 197 | [`data/languages/lua.json`](../data/languages/lua.json) |
 | **PowerShell** | 94 | [`data/languages/powershell.json`](../data/languages/powershell.json) |
 | **Vim Script** | 90 | [`data/languages/vim-script.json`](../data/languages/vim-script.json) |
 | **Scala** | 84 | [`data/languages/scala.json`](../data/languages/scala.json) |
 | **TeX** | 83 | [`data/languages/tex.json`](../data/languages/tex.json) |
 | **SCSS** | 64 | [`data/languages/scss.json`](../data/languages/scss.json) |
 | **Makefile** | 56 | [`data/languages/makefile.json`](../data/languages/makefile.json) |
-| **Markdown** | 50 | [`data/languages/markdown.json`](../data/languages/markdown.json) |
+| **Markdown** | 49 | [`data/languages/markdown.json`](../data/languages/markdown.json) |
 | **Elixir** | 48 | [`data/languages/elixir.json`](../data/languages/elixir.json) |
 | **Haskell** | 46 | [`data/languages/haskell.json`](../data/languages/haskell.json) |
 | **Clojure** | 45 | [`data/languages/clojure.json`](../data/languages/clojure.json) |
-| **MDX** | 44 | [`data/languages/mdx.json`](../data/languages/mdx.json) |
+| **MDX** | 43 | [`data/languages/mdx.json`](../data/languages/mdx.json) |
 | **Dockerfile** | 42 | [`data/languages/dockerfile.json`](../data/languages/dockerfile.json) |
 | **Perl** | 39 | [`data/languages/perl.json`](../data/languages/perl.json) |
 | **Assembly** | 37 | [`data/languages/assembly.json`](../data/languages/assembly.json) |
@@ -102,11 +102,11 @@ Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars:
 | **YAML** | 5 | [`data/languages/yaml.json`](../data/languages/yaml.json) |
 | **ActionScript** | 4 | [`data/languages/actionscript.json`](../data/languages/actionscript.json) |
 | **D** | 4 | [`data/languages/d.json`](../data/languages/d.json) |
-| **HLSL** | 4 | [`data/languages/hlsl.json`](../data/languages/hlsl.json) |
 | **Inno Setup** | 4 | [`data/languages/inno-setup.json`](../data/languages/inno-setup.json) |
 | **NSIS** | 4 | [`data/languages/nsis.json`](../data/languages/nsis.json) |
 | **Reason** | 4 | [`data/languages/reason.json`](../data/languages/reason.json) |
 | **Roff** | 4 | [`data/languages/roff.json`](../data/languages/roff.json) |
+| **Sass** | 4 | [`data/languages/sass.json`](../data/languages/sass.json) |
 | **Smali** | 4 | [`data/languages/smali.json`](../data/languages/smali.json) |
 | **SystemVerilog** | 4 | [`data/languages/systemverilog.json`](../data/languages/systemverilog.json) |
 | **Vim Snippet** | 4 | [`data/languages/vim-snippet.json`](../data/languages/vim-snippet.json) |
@@ -115,11 +115,11 @@ Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars:
 | **Bicep** | 3 | [`data/languages/bicep.json`](../data/languages/bicep.json) |
 | **Hack** | 3 | [`data/languages/hack.json`](../data/languages/hack.json) |
 | **Handlebars** | 3 | [`data/languages/handlebars.json`](../data/languages/handlebars.json) |
+| **HLSL** | 3 | [`data/languages/hlsl.json`](../data/languages/hlsl.json) |
 | **JSON** | 3 | [`data/languages/json.json`](../data/languages/json.json) |
 | **Just** | 3 | [`data/languages/just.json`](../data/languages/just.json) |
 | **Mustache** | 3 | [`data/languages/mustache.json`](../data/languages/mustache.json) |
 | **Processing** | 3 | [`data/languages/processing.json`](../data/languages/processing.json) |
-| **Sass** | 3 | [`data/languages/sass.json`](../data/languages/sass.json) |
 | **Starlark** | 3 | [`data/languages/starlark.json`](../data/languages/starlark.json) |
 | **Stylus** | 3 | [`data/languages/stylus.json`](../data/languages/stylus.json) |
 | **SVG** | 3 | [`data/languages/svg.json`](../data/languages/svg.json) |
@@ -218,7 +218,6 @@ Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars:
 | **Stata** | 1 | [`data/languages/stata.json`](../data/languages/stata.json) |
 | **Tape** | 1 | [`data/languages/tape.json`](../data/languages/tape.json) |
 | **Thrift** | 1 | [`data/languages/thrift.json`](../data/languages/thrift.json) |
-| **Tree-sitter Query** | 1 | [`data/languages/tree-sitter-query.json`](../data/languages/tree-sitter-query.json) |
 | **Typst** | 1 | [`data/languages/typst.json`](../data/languages/typst.json) |
 | **Wikitext** | 1 | [`data/languages/wikitext.json`](../data/languages/wikitext.json) |
 | **Wren** | 1 | [`data/languages/wren.json`](../data/languages/wren.json) |
@@ -230,10 +229,10 @@ Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars:
 
 | Category | Repositories | Machine-readable partition |
 |---|---:|---|
-| **ai** | 2,966 | [`data/categories/ai.json`](../data/categories/ai.json) |
-| **web** | 2,119 | [`data/categories/web.json`](../data/categories/web.json) |
-| **devops** | 1,289 | [`data/categories/devops.json`](../data/categories/devops.json) |
-| **developer-tools** | 1,031 | [`data/categories/developer-tools.json`](../data/categories/developer-tools.json) |
-| **database** | 936 | [`data/categories/database.json`](../data/categories/database.json) |
-| **security** | 930 | [`data/categories/security.json`](../data/categories/security.json) |
-| **networking** | 521 | [`data/categories/networking.json`](../data/categories/networking.json) |
+| **ai** | 2,968 | [`data/categories/ai.json`](../data/categories/ai.json) |
+| **web** | 2,121 | [`data/categories/web.json`](../data/categories/web.json) |
+| **devops** | 1,291 | [`data/categories/devops.json`](../data/categories/devops.json) |
+| **developer-tools** | 1,037 | [`data/categories/developer-tools.json`](../data/categories/developer-tools.json) |
+| **database** | 938 | [`data/categories/database.json`](../data/categories/database.json) |
+| **security** | 933 | [`data/categories/security.json`](../data/categories/security.json) |
+| **networking** | 523 | [`data/categories/networking.json`](../data/categories/networking.json) |
