@@ -20,3 +20,18 @@ assert urls == {r["html_url"] for r in api["results"]} == {r["url"] for r in lis
 assert all(daily.count(f'href="{url}"') == 1 for url in urls)
 assert "/daily</loc>" in (root / "sitemap.xml.body").read_text()
 print(f"Verified {len(rows)} distinct daily repositories across HTML, JSON-LD and API")
+
+# Both editions and their public documentation must stay in sync after rebuilds.
+import csv
+import io
+weekly = json.loads(Path("data/statistics.json").read_text())
+hub = (root / "data.html").read_text()
+reference = (root / "llms-full.txt.body").read_text()
+for value in [edition["generated_at"], weekly["generated_at"]]:
+    assert value in reference and value in hub
+assert "/llms-full.txt" in Path("public/llms.txt").read_text()
+assert "/api/v1/daily.csv" in hub and "/llms-full.txt" in hub
+export = (root / "api/v1/daily.csv.body").read_text(encoding="utf-8-sig")
+assert [r["id"] for r in csv.DictReader(io.StringIO(export))] == [str(r["id"]) for r in rows]
+assert "## Weekly index documentation" in reference
+print("Verified both edition timestamps, daily CSV order and full documentation")

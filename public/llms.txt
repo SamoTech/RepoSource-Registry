@@ -7,6 +7,10 @@
 - [Latest edition](https://repo-source-registry.vercel.app/daily) includes recently pushed projects from four star ranges starting at 100 stars. A project shown in the prior seven UTC days is excluded.
 - [Daily JSON](https://repo-source-registry.vercel.app/api/v1/daily) contains generated_at, total and results with GitHub source links.
 
+## Documentation
+
+- [Complete reference](https://repo-source-registry.vercel.app/llms-full.txt) combines the current edition dates, API parameters, field definitions and methodology.
+
 ## Weekly index
 
 - [Dataset and provenance](https://repo-source-registry.vercel.app/data) covers projects with at least 2,000 stars.
