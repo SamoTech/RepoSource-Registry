@@ -1,3 +1,4 @@
+import Filter from "./filter";
 import {
   updated,
   items,
@@ -87,9 +88,11 @@ export default function Daily() {
       <p className="lead small">{summary}</p>
       <p>
         Collected <time dateTime={updated}>{stamp}</time> ·{" "}
-        <a href={source}>Collection runs</a> ·{" "}
-        <a href="/api/v1/daily">Download JSON</a>
+        <a href={source}>Collection runs</a> · <a href="/api/v1/daily">JSON</a>{" "}
+        · <a href="/api/v1/daily.csv">CSV</a> ·{" "}
+        <Link href="/data">Data hub</Link>
       </p>
+      <Filter count={items.length} />
       <div className="chips">
         {bands.map((b) => (
           <a className="chip" key={b.min} href={"#stars-" + b.min}>
@@ -97,16 +100,6 @@ export default function Daily() {
           </a>
         ))}
       </div>
-      <section className="daily-info">
-        <h2>About this selection</h2>
-        {questions.map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-        <Link href="/search">Explore the weekly index →</Link>
-      </section>
       {bands.map((b) => (
         <section key={b.min} id={"stars-" + b.min}>
           <h2>{b.label} stars</h2>
@@ -128,6 +121,16 @@ export default function Daily() {
           </ul>
         </section>
       ))}
+      <section className="daily-info">
+        <h2>About this selection</h2>
+        {questions.map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <Link href="/search">Explore the weekly index →</Link>
+      </section>
     </article>
   );
 }

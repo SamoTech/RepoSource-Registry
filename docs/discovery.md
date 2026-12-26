@@ -38,3 +38,9 @@ Run `npm install` in the repository. Configure a stdio client to run `node` with
 The home page, /daily, /api/v1/daily and sitemap are built from one edition. Each successful publication replaces the list. A repository shown on any of the preceding seven UTC dates is excluded by numeric ID or case-insensitive full name. Same-day reruns replace that edition and retain the union of identifiers for later repeat checks. The first edition uses the original scout artifact from run 51907866731, which lacks language and description. Later collections include both when available.
 
 Incomplete bands or an invalid timestamp stop publication. A push can arrive during the eight-minute collection job. A complete sample may have zero eligible records after filtering. The last successful deployment remains visible if a build fails. Check the timestamp, the scout job and the production commit together.
+
+## Data hub
+
+Use /data to compare the last collected timestamps and coverage. Countdown values use the viewer’s clock and point to the next scheduled UTC slot. Processing and queue time can delay publication. The weekly star bands are mutually exclusive and the daily selection may overlap the weekly index.
+
+Use /api/v1/daily.csv for the daily edition with spreadsheet formula prefixes escaped. The JSON endpoint retains the original string values. The two weekly download links point to GitHub raw files. The site regenerates /llms-full.txt from the edition metadata and documentation at build time. Use /llms.txt for the shorter directory.
