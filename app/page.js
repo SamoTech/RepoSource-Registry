@@ -1,13 +1,11 @@
+import { pageMeta } from "../lib/metadata";
 import {registry} from "../lib/discovery.mjs";
 import Link from "next/link";
 import { getStats } from "../lib/registry";
 
 import {bands as dailyBands,items,stamp,updated} from "../lib/daily";
 
-export const metadata = {
-  title: { absolute: "Explore GitHub repositories by topic, growth and daily activity | RepoSource" },
-  description: "Discover recently updated GitHub repositories daily, compare projects, and explore weekly star growth by language, topic and license."
-};
+export const metadata = { ...pageMeta("/", "Explore GitHub repositories by topic, growth and daily activity | RepoSource", "Discover recently updated GitHub repositories daily, compare projects, and explore weekly star growth by language, topic and license.") };
 
 export default async function Home() {
   const stats = await getStats();

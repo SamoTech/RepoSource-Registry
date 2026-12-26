@@ -1,11 +1,8 @@
+import { pageMeta } from "../../lib/metadata";
 import { DatasetStructuredData } from "../seo-schema";
 import { getStats } from "../../lib/registry";
 
-export const metadata = {
-  title: "GitHub Repository Dataset",
-  description: "Open, machine-readable GitHub repository discovery dataset with provenance, schema, snapshot metadata, and direct public access.",
-  alternates: { canonical: "https://repo-source-registry.vercel.app/data" },
-};
+export const metadata = { ...pageMeta("/data", "GitHub Repository Dataset", "Open, machine-readable GitHub repository discovery dataset with provenance, schema, snapshot metadata, and direct public access.") };
 
 export default async function DataPage() {
   const stats = await getStats();

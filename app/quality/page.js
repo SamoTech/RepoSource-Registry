@@ -1,14 +1,11 @@
+import { pageMeta } from "../../lib/metadata";
 import Link from "next/link";
 import { getStats } from "../../lib/registry";
 
 const siteUrl = "https://repo-source-registry.vercel.app";
 
 export const revalidate = 3600;
-export const metadata = {
-  title: "Data quality and validation",
-  description: "Snapshot-level quality metrics, validation signals, and limitations for RepoSource Registry.",
-  alternates: { canonical: `${siteUrl}/quality` },
-};
+export const metadata = { ...pageMeta("/quality", "Data quality and validation", "Snapshot-level quality metrics, validation signals, and limitations for RepoSource Registry.") };
 
 function pct(part, total) {
   const value = Number(total) > 0 ? (Number(part) / Number(total)) * 100 : 0;

@@ -1,3 +1,4 @@
+import { pageMeta } from "../../lib/metadata";
 import Link from "next/link";
 import { getStats, isSafeGithubUrl } from "../../lib/registry";
 
@@ -8,10 +9,8 @@ export async function generateMetadata({ searchParams }) {
   const params = await searchParams;
   const hasQuery = Object.keys(params).length > 0;
   return {
-    title: "Discover GitHub repositories",
-    description:
-      "Search and filter the RepoSource Registry snapshot by repository, owner, language, category, topic, or star range.",
-    alternates: { canonical: "https://repo-source-registry.vercel.app/search" },
+    ...pageMeta("/search", "Discover GitHub repositories",
+      "Search and filter the RepoSource Registry snapshot by repository, owner, language, category, topic, or star range."),
     robots: hasQuery
       ? { index: false, follow: true }
       : { index: true, follow: true },
