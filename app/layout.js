@@ -20,7 +20,7 @@ export const metadata = {
     "Open, machine-readable GitHub repository discovery data with documented provenance, schema, and reproducible snapshots.",
   alternates: { canonical: siteUrl },
   verification: {
-    google: "_EapoLGFWorKHOtsAEG4rjq0wg__sAgb5ARz1hrEBCw",
+    google: "X1nxK0xQYEDawvMKfYbIV2WzUE-1vajOWhLT_SnAtGg",
   },
   openGraph: {
     title: "RepoSource Registry — Open GitHub Repository Discovery Data",
@@ -40,7 +40,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body><script async src="https://www.googletagmanager.com/gtag/js?id=G-6B6XWGTTLT"></script><script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6B6XWGTTLT');`}} />
         <WebsiteStructuredData />
         <header className="site-header">
           <div className="shell nav">
