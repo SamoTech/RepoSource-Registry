@@ -1,3 +1,4 @@
+import { pageMeta } from "../../../../lib/metadata";
 import {notFound} from "next/navigation";
 import Link from "next/link";
 import { getDataset, getStats, findRepository, isSafeGithubUrl } from "../../../../lib/registry";
@@ -8,9 +9,9 @@ export async function generateMetadata({ params }) {
   const { owner, name } = await params;
   const dataset = await getDataset();
   const repo = findRepository(dataset.repositories || [], owner, name);
-  const canonical = `https://repo-source-registry.vercel.app/repo/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
+  const canonical = "/repo/" + (repo ? repo.full_name : [owner, name].map(encodeURIComponent).join("/"));
   return repo
-    ? { title: repo.full_name, description: repo.description || `RepoSource Registry snapshot for ${repo.full_name}.`, alternates: { canonical } }
+    ? pageMeta(canonical, repo.full_name, (repo.description || `RepoSource Registry snapshot for ${repo.full_name}.`).slice(0, 180))
     : { title: "Repository not found", description: "The repository is not present in the current RepoSource Registry snapshot.", alternates: { canonical }, robots: { index: false, follow: false } };
 }
 
@@ -35,6 +36,14 @@ export default async function RepositoryPage({ params }) {
   const upstreamUrl = isSafeGithubUrl(repo.html_url) ? repo.html_url : null;
 
   return <div className="shell page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      "@context": "https://schema.org", "@type": "WebPage",
+      url: "https://repo-source-registry.vercel.app/repo/" + repo.full_name,
+      name: repo.full_name, dateModified: stats.generated_at,
+      isBasedOn: upstreamUrl || undefined,
+      about: { "@type": "CreativeWork", name: repo.full_name, url: upstreamUrl || undefined,
+        description: repo.description || undefined, keywords: repo.topics }
+    }).replace(/</g, "\\u003c") }} />
     <Link href="/search" className="back">← Back to discovery</Link>
     <div className="repo-detail">
       <div className="detail-topline"><span className="section-kicker">REGISTRY SNAPSHOT</span><span className="record-label">SOURCE: GITHUB</span></div>

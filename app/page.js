@@ -1,8 +1,11 @@
+import { pageMeta } from "../lib/metadata";
 import {registry} from "../lib/discovery.mjs";
 import Link from "next/link";
 import { getStats } from "../lib/registry";
 
-export const revalidate = 3600;
+import {bands as dailyBands,items,stamp,updated} from "../lib/daily";
+
+export const metadata = { ...pageMeta("/", "Explore GitHub repositories by topic, growth and daily activity | RepoSource", "Discover recently updated GitHub repositories daily, compare projects, and explore weekly star growth by language, topic and license.") };
 
 export default async function Home() {
   const stats = await getStats();
@@ -48,6 +51,15 @@ export default async function Home() {
         <div><span className="metric-label">LANGUAGES</span><strong>{Object.keys(stats.languages || {}).length}</strong><small>declared values</small></div>
         <div><span className="metric-label">CATEGORIES</span><strong>{categories.length}</strong><small>derived groups</small></div>
         <div><span className="metric-label">THRESHOLD</span><strong>{stats.minimum_stars.toLocaleString()}+</strong><small>minimum stars</small></div>
+      </section>
+
+      <section className="shell daily-preview">
+        <div className="section-kicker">DAILY DISCOVERY · <time dateTime={updated}>{stamp}</time></div>
+        <h2><Link href="/daily">Recently updated on GitHub</Link></h2>
+        <p>{items.length} unique projects in the latest daily selection. Explore one from each available star range below.</p>
+        <ul className="daily-list">{dailyBands.filter(b=>b.rows.length).map(({min,label,rows:[r]})=>
+          <li key={min}><small>{label} stars</small><a href={"https://github.com/"+r.full_name}>{r.full_name} ↗</a>{r.description && <p>{r.description.slice(0,115)}{r.description.length>115?"…":""}</p>}</li>)}</ul>
+        <Link href="/daily" className="button">Browse daily discoveries →</Link>
       </section>
 
       <section className="shell section two-col">

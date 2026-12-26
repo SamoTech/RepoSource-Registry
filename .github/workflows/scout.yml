@@ -5,14 +5,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: daily-discovery
+  cancel-in-progress: false
 jobs:
   scout:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -26,3 +32,14 @@ jobs:
           name: recently-pushed
           path: scout.json
           retention-days: 7
+      - name: Validate and publish the daily edition
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_daily.py'
+          python -m tools.daily scout.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/daily.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'data: refresh daily GitHub discoveries'
+          git push origin HEAD:main

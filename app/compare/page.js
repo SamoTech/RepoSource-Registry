@@ -1,10 +1,7 @@
+import { pageMeta } from "../../lib/metadata";
 import Link from "next/link";
 import { registry } from "../../lib/discovery.mjs";
-export const metadata = {
-  title: "Compare repositories",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/compare" },
-};
+export const metadata = { ...pageMeta("/compare", "Compare repositories", "Compare two GitHub repositories by activity, stars, language, license and forks in the weekly snapshot."), robots: { index: false, follow: true } };
 export default async function Compare({ searchParams }) {
   const p = await searchParams;
   const index = registry();

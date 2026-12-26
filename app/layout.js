@@ -36,6 +36,7 @@ export default function RootLayout({ children }) {
             <Link href="/" className="brand" aria-label="RepoSource Registry home"><span className="brand-mark">R</span><span>RepoSource</span> Registry</Link>
             <nav aria-label="Primary navigation">
               <Link href="/search">Discover</Link>
+              <Link href="/daily">Daily</Link>
               <Link href="/data">Data</Link>
               <Link href="/research">Research</Link>
               <Link href="/quality">Quality</Link>

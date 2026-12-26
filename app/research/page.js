@@ -1,3 +1,4 @@
+import { pageMeta } from "../../lib/metadata";
 import Link from "next/link";
 import { getStats } from "../../lib/registry";
 
@@ -5,11 +6,7 @@ const siteUrl = "https://repo-source-registry.vercel.app";
 const githubBase = "https://github.com/SamoTech/RepoSource-Registry/blob/main/";
 
 export const revalidate = 3600;
-export const metadata = {
-  title: "Research and reproducibility",
-  description: "Use RepoSource Registry snapshots for reproducible GitHub repository metadata analysis.",
-  alternates: { canonical: `${siteUrl}/research` },
-};
+export const metadata = { ...pageMeta("/research", "Research and reproducibility", "Use RepoSource Registry snapshots for reproducible GitHub repository metadata analysis.") };
 
 export default async function ResearchPage() {
   const stats = await getStats();
