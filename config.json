@@ -6,14 +6,222 @@
   "request_timeout_seconds": 30,
   "max_retries": 5,
   "dataset_version": "1.0.0",
-  "output_formats": ["json", "csv", "markdown"],
+  "output_formats": [
+    "json",
+    "csv",
+    "markdown"
+  ],
   "categories": {
-    "ai": ["ai", "artificial-intelligence", "machine-learning", "deep-learning", "llm", "generative-ai"],
-    "web": ["web", "web-development", "frontend", "backend", "full-stack", "react", "vue", "angular"],
-    "devops": ["devops", "docker", "kubernetes", "terraform", "ci", "cd", "infrastructure"],
-    "database": ["database", "databases", "sql", "nosql", "postgresql", "mysql", "redis"],
-    "security": ["security", "cybersecurity", "infosec", "privacy", "cryptography"],
-    "developer-tools": ["developer-tools", "cli", "development-tools", "tooling", "sdk", "ide"],
-    "networking": ["networking", "network", "proxy", "vpn", "dns"]
+    "ai": [
+      "ai",
+      "artificial-intelligence",
+      "machine-learning",
+      "deep-learning",
+      "llm",
+      "generative-ai"
+    ],
+    "web": [
+      "web",
+      "web-development",
+      "frontend",
+      "backend",
+      "full-stack",
+      "react",
+      "vue",
+      "angular"
+    ],
+    "devops": [
+      "devops",
+      "docker",
+      "kubernetes",
+      "terraform",
+      "ci",
+      "cd",
+      "infrastructure"
+    ],
+    "database": [
+      "database",
+      "databases",
+      "sql",
+      "nosql",
+      "postgresql",
+      "mysql",
+      "redis"
+    ],
+    "security": [
+      "security",
+      "cybersecurity",
+      "infosec",
+      "privacy",
+      "cryptography"
+    ],
+    "developer-tools": [
+      "developer-tools",
+      "cli",
+      "development-tools",
+      "tooling",
+      "sdk",
+      "ide"
+    ],
+    "networking": [
+      "networking",
+      "network",
+      "proxy",
+      "vpn",
+      "dns"
+    ],
+    "android": [
+      "android",
+      "kotlin-android",
+      "jetpack-compose"
+    ],
+    "ios": [
+      "ios",
+      "swiftui",
+      "iphone"
+    ],
+    "ai-agents": [
+      "ai-agents",
+      "ai-agent",
+      "agents",
+      "agentic-ai",
+      "autonomous-agents"
+    ],
+    "mcp": [
+      "mcp",
+      "model-context-protocol",
+      "mcp-server",
+      "mcp-client"
+    ],
+    "automation": [
+      "automation",
+      "workflow-automation",
+      "rpa"
+    ],
+    "testing": [
+      "testing",
+      "test-automation",
+      "playwright",
+      "unit-testing"
+    ],
+    "observability": [
+      "observability",
+      "monitoring",
+      "metrics",
+      "tracing",
+      "logging"
+    ],
+    "data-science": [
+      "data-science",
+      "data-analysis",
+      "pandas"
+    ],
+    "data-engineering": [
+      "data-engineering",
+      "etl",
+      "data-pipeline"
+    ],
+    "visualization": [
+      "visualization",
+      "data-visualization",
+      "charts"
+    ],
+    "computer-vision": [
+      "computer-vision",
+      "image-processing",
+      "object-detection"
+    ],
+    "nlp": [
+      "nlp",
+      "natural-language-processing",
+      "transformers"
+    ],
+    "robotics": [
+      "robotics",
+      "ros",
+      "ros2"
+    ],
+    "iot": [
+      "iot",
+      "internet-of-things",
+      "esp32"
+    ],
+    "embedded": [
+      "embedded",
+      "firmware",
+      "embedded-systems"
+    ],
+    "games": [
+      "games",
+      "game-development",
+      "game-engine",
+      "gamedev"
+    ],
+    "education": [
+      "education",
+      "learning",
+      "tutorials",
+      "course"
+    ],
+    "documentation": [
+      "documentation",
+      "docs",
+      "static-site-generator"
+    ],
+    "design": [
+      "design",
+      "design-system",
+      "ui",
+      "ux"
+    ],
+    "desktop": [
+      "desktop",
+      "electron",
+      "tauri"
+    ],
+    "mobile": [
+      "mobile",
+      "flutter",
+      "react-native"
+    ],
+    "cloud": [
+      "cloud",
+      "aws",
+      "azure",
+      "gcp"
+    ],
+    "self-hosted": [
+      "self-hosted",
+      "selfhosted",
+      "homelab"
+    ],
+    "audio": [
+      "audio",
+      "music",
+      "audio-processing"
+    ],
+    "video": [
+      "video",
+      "ffmpeg",
+      "streaming"
+    ],
+    "editors": [
+      "editors",
+      "vim",
+      "neovim",
+      "vscode"
+    ],
+    "operating-systems": [
+      "operating-systems",
+      "operating-system",
+      "kernel",
+      "linux-kernel"
+    ],
+    "api": [
+      "api",
+      "rest-api",
+      "graphql",
+      "openapi"
+    ]
   }
 }

@@ -14,10 +14,10 @@ Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars:
 | **No declared language** | 2,791 | [`data/languages/no-declared-language.json`](../data/languages/no-declared-language.json) |
 | **Go** | 2,388 | [`data/languages/go.json`](../data/languages/go.json) |
 | **Java** | 1,955 | [`data/languages/java.json`](../data/languages/java.json) |
-| **C++** | 1,776 | [`data/languages/c.json`](../data/languages/c.json) |
+| **C++** | 1,776 | [`data/languages/c-3.json`](../data/languages/c-3.json) |
 | **Rust** | 1,455 | [`data/languages/rust.json`](../data/languages/rust.json) |
-| **C** | 1,248 | [`data/languages/c-2.json`](../data/languages/c-2.json) |
-| **C#** | 962 | [`data/languages/c-3.json`](../data/languages/c-3.json) |
+| **C** | 1,248 | [`data/languages/c.json`](../data/languages/c.json) |
+| **C#** | 962 | [`data/languages/c-2.json`](../data/languages/c-2.json) |
 | **Shell** | 799 | [`data/languages/shell.json`](../data/languages/shell.json) |
 | **PHP** | 759 | [`data/languages/php.json`](../data/languages/php.json) |
 | **HTML** | 744 | [`data/languages/html.json`](../data/languages/html.json) |
@@ -65,7 +65,7 @@ Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars:
 | **Common Lisp** | 12 | [`data/languages/common-lisp.json`](../data/languages/common-lisp.json) |
 | **Erlang** | 12 | [`data/languages/erlang.json`](../data/languages/erlang.json) |
 | **Groovy** | 12 | [`data/languages/groovy.json`](../data/languages/groovy.json) |
-| **MATLAB** | 12 | [`data/languages/matlab.json`](../data/languages/matlab.json) |
+| **MATLAB** | 12 | [`data/languages/matlab-2.json`](../data/languages/matlab-2.json) |
 | **Verilog** | 12 | [`data/languages/verilog.json`](../data/languages/verilog.json) |
 | **Pascal** | 11 | [`data/languages/pascal.json`](../data/languages/pascal.json) |
 | **Rich Text Format** | 11 | [`data/languages/rich-text-format.json`](../data/languages/rich-text-format.json) |
@@ -93,7 +93,7 @@ Snapshot: **2026-12-21T09:07:36Z** · repositories: **34,690** · minimum stars:
 | **Blade** | 5 | [`data/languages/blade.json`](../data/languages/blade.json) |
 | **EJS** | 5 | [`data/languages/ejs.json`](../data/languages/ejs.json) |
 | **Jsonnet** | 5 | [`data/languages/jsonnet.json`](../data/languages/jsonnet.json) |
-| **Matlab** | 5 | [`data/languages/matlab-2.json`](../data/languages/matlab-2.json) |
+| **Matlab** | 5 | [`data/languages/matlab.json`](../data/languages/matlab.json) |
 | **Nunjucks** | 5 | [`data/languages/nunjucks.json`](../data/languages/nunjucks.json) |
 | **OpenSCAD** | 5 | [`data/languages/openscad.json`](../data/languages/openscad.json) |
 | **SWIG** | 5 | [`data/languages/swig.json`](../data/languages/swig.json) |
