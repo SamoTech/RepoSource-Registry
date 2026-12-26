@@ -17,7 +17,7 @@ def sample(session, cfg, now):
         if payload.get("incomplete_results") or not isinstance(payload.get("items"), list):
             raise RuntimeError("Incomplete scout response")
         rows = [{"id": r["id"], "full_name": r["full_name"], "stars": r["stargazers_count"],
-                 "pushed_at": r["pushed_at"], "html_url": r["html_url"]}
+                 "language": r.get("language"), "description": (r.get("description") or "")[:240], "pushed_at": r["pushed_at"], "html_url": r["html_url"]}
                 for r in payload["items"] if not r["archived"] and not r["fork"] and not r["private"]]
         groups.append({"query": query, "items": rows})
     return {"generated_at": now.isoformat(), "sample_per_band": 100, "groups": groups}

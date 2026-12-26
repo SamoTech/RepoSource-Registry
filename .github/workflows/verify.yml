@@ -47,3 +47,5 @@ jobs:
         run: npm test
       - name: Build web application
         run: npm run build
+      - name: Check daily edition HTML, sitemap, structured data and JSON
+        run: python3 tools/check_daily_build.py

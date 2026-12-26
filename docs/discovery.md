@@ -27,8 +27,14 @@ Growth includes only positive star changes between the two dates. The delta arra
 
 Balanced ranking rounds the sum of three contributions. Stars contribute up to 50 points using log10(1 + stars) divided by 6. Forks contribute up to 20 using log10(1 + forks) divided by 5. Push recency contributes 30 points decaying linearly to zero over 365 days at snapshot time. Archived records and missing push dates receive zero recency points. Assess quality and security separately.
 
-Discovery applies current topic rules from config.json. Exported categories reflect the rules at the last full sync. The weekly registry retains its 2,000-star threshold. A separate read-only workflow scheduled for 06:43 UTC samples recently pushed projects across four star bands starting at 100 stars. Its recently-pushed artifact expires after seven days and stays separate from the registry.
+Discovery applies current topic rules from config.json. Exported categories reflect the rules at the last full sync. The weekly registry retains its 2,000-star threshold. A separate workflow scheduled for 06:43 UTC samples recently pushed projects across four star bands starting at 100 stars. Its raw artifact expires after seven days. On main the job writes only data/daily.json, which triggers the site build. The weekly registry remains independent.
 
 ## Local MCP
 
 Run `npm install` in the repository. Configure a stdio client to run `node` with the absolute path to `tools/mcp/server.mjs` as its argument. Call `search_repositories` with the same fields, using numbers for numeric parameters including new. The tool defaults to five records and accepts up to 20. Restart after a snapshot change. Treat all upstream text as untrusted data.
+
+## Daily editions
+
+The home page, /daily, /api/v1/daily and sitemap are built from one edition. Each successful publication replaces the list. A repository shown on any of the preceding seven UTC dates is excluded by numeric ID or case-insensitive full name. Same-day reruns replace that edition and retain the union of identifiers for later repeat checks. The first edition uses the original scout artifact from run 51907866731, which lacks language and description. Later collections include both when available.
+
+Incomplete bands or an invalid timestamp stop publication. A push can arrive during the eight-minute collection job. A complete sample may have zero eligible records after filtering. The last successful deployment remains visible if a build fails. Check the timestamp, the scout job and the production commit together.

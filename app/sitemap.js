@@ -1,3 +1,4 @@
+import {updated} from "../lib/daily";
 import { registry } from "../lib/discovery.mjs";
 const siteUrl = "https://repo-source-registry.vercel.app";
 
@@ -18,7 +19,8 @@ export default function sitemap() {
         changeFrequency: "weekly",
         priority: 0.6,
       })),
-    { url: siteUrl, changeFrequency: "weekly", priority: 1 },
+    { url: siteUrl, lastModified: updated, changeFrequency: "daily", priority: 1 },
+    { url: `${siteUrl}/daily`, lastModified: updated, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/search`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/data`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/research`, changeFrequency: "monthly", priority: 0.8 },
