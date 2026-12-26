@@ -167,7 +167,7 @@ The goal is semantic clarity and useful retrieval, not keyword stuffing.
 - Contribution guide: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - License: [`LICENSE`](LICENSE)
 
-This project does not add website-only SEO files such as `robots.txt` or an XML sitemap because the primary public web surface is GitHub itself rather than a separately hosted site.
+Explore the [search portal](https://repo-source-registry.vercel.app/search) or read the [discovery guide](docs/discovery.md) for the JSON API, star changes, comparison and local MCP server.
 
 ## License
 

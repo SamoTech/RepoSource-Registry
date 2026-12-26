@@ -146,6 +146,8 @@ jobs:
           print(f'Validated {len(records)} repository records and discovery artifacts; threshold={minimum}; schema; URLs; timestamps; statistics; manifest; metadata')
           PY
 
+      - name: Verify checksums and language partitions after generation
+        run: python -m unittest discover -s tests -p test_integrity.py
       - name: Commit changed dataset and discovery artifacts
         env:
           GH_TOKEN: ${{ github.token }}

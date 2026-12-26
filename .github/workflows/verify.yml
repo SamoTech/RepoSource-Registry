@@ -43,5 +43,7 @@ jobs:
           node-version: '20.19.0'
       - name: Install web dependencies
         run: npm install --no-audit --no-fund
+      - name: Check search, ranking and MCP
+        run: npm test
       - name: Build web application
         run: npm run build

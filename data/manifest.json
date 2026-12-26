@@ -260,6 +260,10 @@
     "schema/repository.schema.json": {
       "bytes": 2063,
       "sha256": "7c8fd7d6c548c93bb5d37927002b441802642055685a7b55ff0af9d4f0d6f8e1"
+    },
+    "data/momentum.json": {
+      "bytes": 87287,
+      "sha256": "cf87cbd99f8ab433df8736473b8ba791342a7d9acf95c5d72e6080bf36fd5fbf"
     }
   }
 }

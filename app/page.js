@@ -1,3 +1,4 @@
+import {registry} from "../lib/discovery.mjs";
 import Link from "next/link";
 import { getStats } from "../lib/registry";
 
@@ -6,7 +7,7 @@ export const revalidate = 3600;
 export default async function Home() {
   const stats = await getStats();
   const languages = Object.entries(stats.languages || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const categories = Object.entries(stats.categories || {}).sort((a, b) => b[1] - a[1]);
+  const categories = [...registry().categories].sort((a, b) => b[1] - a[1]);
   const bands = [
     ["2k+", stats.star_bands?.["2k+"] || 0],
     ["5k+", stats.star_bands?.["5k+"] || 0],
@@ -20,17 +21,18 @@ export default async function Home() {
         <div className="hero-grid">
           <div>
             <div className="eyebrow"><span className="signal-dot" /> OPEN DATA · REPOSITORY INDEX</div>
-            <h1>Open-source discovery, indexed as data.</h1>
-            <p className="lead">RepoSource Registry is an open, machine-readable snapshot of notable GitHub repositories for developers, researchers, and data tooling.</p>
+            <h1>Find your next GitHub project.</h1>
+            <p className="lead">Search by topic, compare activity and see which projects gained stars between snapshots.</p>
+            <form className="filters quick" action="/search"><input name="q" aria-label="Search repositories" maxLength={160} placeholder="Try Python automation or MCP"/><button>Search →</button></form>
             <div className="hero-actions">
-              <Link href="/search" className="button">Discover repositories <span aria-hidden="true">→</span></Link>
+              <Link href="/search?sort=growth&status=maintained" className="button">Rising stars <span aria-hidden="true">→</span></Link>
               <Link href="/data" className="button secondary">Access the dataset</Link>
             </div>
             <p className="note">Snapshot data is secondary. Verify consequential current facts against the upstream GitHub repository.</p>
           </div>
 
           <aside className="instrument" aria-label="Registry calibration panel">
-            <div className="instrument-top"><span>REGISTRY / CALIBRATION</span><b>LIVE SNAPSHOT</b></div>
+            <div className="instrument-top"><span>REGISTRY / CALIBRATION</span><b>WEEKLY SNAPSHOT</b></div>
             <div className="instrument-value"><strong>{stats.repository_count.toLocaleString()}</strong><span>indexed repositories</span></div>
             <div className="calibration" aria-hidden="true">
               <div className="calibration-track"><i /><i /><i /><i /></div>
@@ -44,7 +46,7 @@ export default async function Home() {
       <section className="shell stats" aria-label="Dataset statistics">
         <div><span className="metric-label">INDEXED</span><strong>{stats.repository_count.toLocaleString()}</strong><small>repositories</small></div>
         <div><span className="metric-label">LANGUAGES</span><strong>{Object.keys(stats.languages || {}).length}</strong><small>declared values</small></div>
-        <div><span className="metric-label">CATEGORIES</span><strong>{Object.keys(stats.categories || {}).length}</strong><small>derived groups</small></div>
+        <div><span className="metric-label">CATEGORIES</span><strong>{categories.length}</strong><small>derived groups</small></div>
         <div><span className="metric-label">THRESHOLD</span><strong>{stats.minimum_stars.toLocaleString()}+</strong><small>minimum stars</small></div>
       </section>
 
@@ -61,6 +63,11 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="shell browse">
+        <div className="section-kicker">EXPLORE BY TOPIC</div>
+        <h2>Browse {categories.length} categories</h2>
+        <div className="chips">{categories.map(([name,count])=><Link prefetch={false} key={name} className="chip" href={'/search?category='+encodeURIComponent(name)}>{name} <b>{count.toLocaleString()}</b></Link>)}</div>
+      </section>
       <section className="shell section data-strip">
         <div className="section-kicker">WHY IT EXISTS</div>
         <div className="data-strip-grid">

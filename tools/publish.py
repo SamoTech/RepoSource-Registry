@@ -22,7 +22,7 @@ def slugify(value: str) -> str:
 def unique_slugs(values: list[str]) -> dict[str, str]:
     result: dict[str, str] = {}
     used: set[str] = set()
-    for value in sorted(values, key=str.lower):
+    for value in sorted(values, key=lambda s: (s.lower(), s.isupper(), s)):
         base = slugify(value)
         slug = base
         n = 2
@@ -120,7 +120,7 @@ def build_statistics(repos: list[dict[str, Any]], generated_at: str, minimum: in
 
 
 def rebuild_indexes(repos: list[dict[str, Any]]) -> tuple[dict[str, str], list[str]]:
-    languages = sorted({r.get("primary_language") or "No declared language" for r in repos}, key=str.lower)
+    languages = sorted({r.get("primary_language") or "No declared language" for r in repos}, key=lambda s: (s.lower(), s.isupper(), s))
     slugs = unique_slugs(languages)
     language_dir = DATA / "languages"
     category_dir = DATA / "categories"
@@ -213,7 +213,7 @@ def main() -> None:
         "failure_count": 0,
     }
     (DATA / "sync.json").write_text(json.dumps(sync, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tracked = [DATA / "repositories.json", DATA / "repositories.csv", DATA / "statistics.json", DATA / "changes.json", DATA / "sync.json", SCHEMA]
+    tracked = [DATA / "repositories.json", DATA / "repositories.csv", DATA / "statistics.json", DATA / "changes.json", DATA / "sync.json", DATA / "momentum.json", SCHEMA]
     manifest = {
         "dataset": "RepoSource Registry",
         "dataset_version": payload.get("dataset_version", cfg.get("dataset_version", "1.0.0")),
@@ -222,7 +222,7 @@ def main() -> None:
         "source": "github-public-api",
         "inclusion_policy": payload.get("inclusion_policy", {"minimum_stars": minimum}),
         "repository_count": len(repos),
-        "languages": sorted(slugs, key=str.lower),
+        "languages": sorted(slugs, key=lambda s: (s.lower(), s.isupper(), s)),
         "categories": categories,
         "files": {str(p.relative_to(ROOT)): {"bytes": p.stat().st_size, "sha256": sha256(p)} for p in tracked if p.exists()},
     }

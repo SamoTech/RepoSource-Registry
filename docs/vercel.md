@@ -6,9 +6,7 @@ RepoSource Registry is deployed to Vercel as a lightweight public discovery inte
 
 The GitHub repository remains the source project and canonical data distribution. The Vercel application is a presentation/discovery layer. It does not create a separate database and it does not replace the collection pipeline.
 
-The implementation uses Next.js App Router and server-rendered pages. Repository search and detail pages read the canonical `data/repositories.json` snapshot from the public GitHub raw distribution with a one-hour revalidation window. Dataset statistics are read from `data/statistics.json` using the same cache policy. React request-level caching prevents duplicate reads within a render path.
-
-This deliberately avoids copying the 40 MB canonical registry into a second frontend artifact. It also avoids a database and avoids a paid or metered data-access product.
+Next.js reads the local snapshot and builds an in-memory search index once per server process. Rebuild and redeploy after a sync to pick up new data. See [Discovery](discovery.md) for the API and offline client.
 
 ## Routes
 
@@ -52,9 +50,7 @@ The project does not contain deployment credentials or tokens.
 
 ## Caching and dataset loading
 
-The canonical dataset is approximately 40 MB in the current manifest. The frontend therefore does not ship the entire registry to every browser. Server-rendered discovery requests fetch the canonical snapshot and use Next.js/Vercel revalidation caching.
-
-This is intentionally a simple first deployment. If real usage demonstrates a performance problem, the next step should be a generated compact discovery index or additional static partitions—not a database introduced by default.
+The server reads the canonical dataset and momentum file together. Browsers receive only a page of results. Successful JSON responses allow five minutes of browser caching and one hour of shared caching.
 
 ## Security
 
@@ -68,7 +64,7 @@ The application does not require an account and does not add invasive analytics 
 
 - Search is limited to the published snapshot and is not live GitHub Search.
 - The canonical dataset is large, so the first uncached server request can be materially more expensive than a small static page.
-- Search results are capped at 100.
+- Search pages show 20 results. The API supports 1 to 100 results per page.
 - Snapshot values such as stars, descriptions, and topics can change upstream.
 - The website is not the authoritative source for current repository facts.
 

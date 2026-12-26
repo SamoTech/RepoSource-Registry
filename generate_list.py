@@ -72,7 +72,10 @@ def request_json(session: requests.Session, url: str, params: dict[str, Any], cf
 
 def search_count(session: requests.Session, query: str, cfg: dict[str, Any]) -> int:
     payload = request_json(session, API_URL, {"q": query, "per_page": 1}, cfg)
-    return int(payload.get("total_count", 0))
+    count = payload.get("total_count")
+    if payload.get("incomplete_results") or type(count) is not int or count < 0:
+        raise RuntimeError(f"Invalid or incomplete count for {query!r}")
+    return count
 
 
 def collect_query(session: requests.Session, query: str, count: int, cfg: dict[str, Any], out: list[dict[str, Any]]) -> None:
@@ -100,7 +103,7 @@ def collect_query(session: requests.Session, query: str, count: int, cfg: dict[s
         if payload.get("incomplete_results") is True:
             raise RuntimeError(f"GitHub returned incomplete search results: query={query!r} page={page}")
 
-        items = payload.get("items", [])
+        items = payload.get("items")
         if not isinstance(items, list):
             raise ValueError(f"GitHub Search response has malformed items: query={query!r} page={page}")
 
@@ -115,6 +118,8 @@ def collect_query(session: requests.Session, query: str, count: int, cfg: dict[s
             # the pagination boundary so a dataset growth/change cannot cause us
             # to stop merely because this page was short.
             refreshed_count = search_count(session, query, cfg)
+            if refreshed_count > 1000:
+                raise RuntimeError(f"Search boundary exceeded during pagination: {query!r}")
             if refreshed_count <= accumulated:
                 break
             expected_count = refreshed_count
@@ -235,7 +240,7 @@ def slugify(value: str) -> str:
 def unique_slugs(values: set[str]) -> dict[str, str]:
     mapping: dict[str, str] = {}
     used: set[str] = set()
-    for value in sorted(values, key=str.lower):
+    for value in sorted(values, key=lambda s: (s.lower(), s.isupper(), s)):
         base = slugify(value)
         slug = base
         index = 2
@@ -264,8 +269,8 @@ def read_previous() -> dict[int, dict[str, Any]]:
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
         return {int(r["repository_id"]): r for r in payload.get("repositories", [])}
-    except (OSError, ValueError, KeyError, TypeError):
-        return {}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise RuntimeError("Cannot read prior snapshot") from exc
 
 
 def source_signature(record: dict[str, Any]) -> str:
@@ -318,8 +323,11 @@ def write_outputs(records: list[dict[str, Any]], cfg: dict[str, Any], stats: dic
         for record in records:
             writer.writerow({k: csv_safe(json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in record.items()})
 
-    languages = sorted({r["primary_language"] or "No declared language" for r in records}, key=str.lower)
+    languages = sorted({r["primary_language"] or "No declared language" for r in records}, key=lambda s: (s.lower(), s.isupper(), s))
     language_slugs = unique_slugs(set(languages))
+    for directory in ("languages", "categories"):
+        for old in (DATA_DIR / directory).glob("*.json"):
+            old.unlink()
     for language in languages:
         subset = [r for r in records if (r["primary_language"] or "No declared language") == language]
         (DATA_DIR / "languages" / f"{language_slugs[language]}.json").write_text(json.dumps({"language": language, "repository_count": len(subset), "repositories": subset}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -349,6 +357,8 @@ def write_outputs(records: list[dict[str, Any]], cfg: dict[str, Any], stats: dic
         "files": {},
     }
     tracked = [DATA_DIR / "repositories.json", DATA_DIR / "repositories.csv", DATA_DIR / "statistics.json", DATA_DIR / "changes.json", DATA_DIR / "sync.json", SCHEMA_PATH]
+    if (DATA_DIR / "momentum.json").exists():
+        tracked.append(DATA_DIR / "momentum.json")
     for path in tracked:
         if path.exists():
             manifest["files"][str(path.relative_to(ROOT))] = {"bytes": path.stat().st_size, "sha256": sha256_file(path)}
@@ -418,6 +428,22 @@ def generate_readme(records: list[dict[str, Any]], cfg: dict[str, Any], stats: d
     (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def write_momentum(previous, records, generated_at):
+    # Positions follow the canonical star/name order. Unknown history stays null.
+    payload = {
+        "generated_at": generated_at,
+        "previous_at": next(iter(previous.values()), {}).get("indexed_at"),
+        "delta": [r["stars"] - previous[r["repository_id"]]["stars"]
+                  if r["repository_id"] in previous else None for r in records],
+    }
+    (DATA_DIR / "momentum.json").write_text(json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def guard_snapshot(before: int, after: int) -> None:
+    if not after or after < before * 0.95:
+        raise RuntimeError(f"Refusing suspicious registry size change: {before} to {after}")
+
+
 def main() -> None:
     started = datetime.now(timezone.utc)
     cfg = load_config()
@@ -442,6 +468,7 @@ def main() -> None:
         normalized = classify(normalized, cfg, started)
         dedup[int(normalized["repository_id"])] = normalized
     records = list(dedup.values())
+    guard_snapshot(len(previous), len(records))
     validate_records(records, cfg)
     changes = compute_changes(previous, records)
     duration = (datetime.now(timezone.utc) - started).total_seconds()
@@ -471,6 +498,8 @@ def main() -> None:
         "changed": changes["summary"]["changed"],
         "failure_count": 0,
     }
+    records.sort(key=lambda r: (-r["stars"], r["full_name"].lower()))
+    write_momentum(previous, records, indexed_at)
     write_outputs(records, cfg, stats, changes, sync_meta)
     print(json.dumps({**sync_meta, "repository_count": len(records)}, indent=2))
 

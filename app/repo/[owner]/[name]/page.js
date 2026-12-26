@@ -1,3 +1,4 @@
+import {notFound} from "next/navigation";
 import Link from "next/link";
 import { getDataset, getStats, findRepository, isSafeGithubUrl } from "../../../../lib/registry";
 
@@ -17,10 +18,11 @@ export default async function RepositoryPage({ params }) {
   const { owner, name } = await params;
   const [dataset, stats] = await Promise.all([getDataset(), getStats()]);
   const repo = findRepository(dataset.repositories || [], owner, name);
-  if (!repo) return <div className="shell page"><div className="empty"><span className="empty-code">404 / NOT IN SNAPSHOT</span><h1>Repository not found</h1><p>The repository is not present in the current published snapshot.</p><Link className="button" href="/search">Back to discovery</Link></div></div>;
+  if (!repo) notFound();
 
   const stars = Number(repo.stars);
   const facts = [
+    ["Star change", repo.star_delta === null ? "No baseline" : repo.star_delta.toLocaleString("en",{signDisplay:"exceptZero"})],
     ["Primary language", repo.primary_language || "Not declared"],
     ["Stars", Number.isFinite(stars) ? stars.toLocaleString() : "Not recorded"],
     ["Forks", Number.isFinite(Number(repo.forks)) ? Number(repo.forks).toLocaleString() : "Not recorded"],
@@ -38,7 +40,7 @@ export default async function RepositoryPage({ params }) {
       <div className="detail-topline"><span className="section-kicker">REGISTRY SNAPSHOT</span><span className="record-label">SOURCE: GITHUB</span></div>
       <h1>{repo.full_name}</h1>
       <p className="lead small">{repo.description || "No description provided in the snapshot."}</p>
-      <div className="actions">{upstreamUrl && <a className="button" href={upstreamUrl} rel="noreferrer">View upstream on GitHub ↗</a>}<span className="heat-tag"><i />{repo.popularity_band || "2k+"} star band</span></div>
+      <div className="actions">{upstreamUrl && <a className="button" href={upstreamUrl} rel="noreferrer">View upstream on GitHub ↗</a>}<Link className="button secondary" href={`/compare?a=${encodeURIComponent(repo.full_name)}`}>Compare</Link><span className="heat-tag"><i />{repo.popularity_band || "2k+"} star band</span></div>
 
       <dl className="facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <div className="topic-list">{(Array.isArray(repo.topics) ? repo.topics : []).map(topic => <span key={topic}>{topic}</span>)}</div>
