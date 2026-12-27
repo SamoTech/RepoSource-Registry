@@ -2,6 +2,10 @@ name: Daily repository sample
 on:
   schedule:
     - cron: '43 6 * * *'
+    - cron: '23 7,9,13,18 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/scout.yml', 'tools/daily_due.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,21 +22,30 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           persist-credentials: true
+      - name: Check latest main after acquiring the concurrency lock
+        id: edition
+        run: python3 tools/daily_due.py >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v7
+        if: github.event_name == 'workflow_dispatch' || steps.edition.outputs.due == 'true'
         with:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
+        if: github.event_name == 'workflow_dispatch' || steps.edition.outputs.due == 'true'
       - run: python -m tools.scout > scout.json
+        if: github.event_name == 'workflow_dispatch' || steps.edition.outputs.due == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' || steps.edition.outputs.due == 'true'
         with:
           name: recently-pushed
           path: scout.json
           retention-days: 7
       - name: Validate and publish the daily edition
+        if: github.event_name == 'workflow_dispatch' || steps.edition.outputs.due == 'true'
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p 'test_daily.py'

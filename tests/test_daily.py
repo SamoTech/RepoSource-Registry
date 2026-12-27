@@ -26,3 +26,15 @@ class DailyTests(unittest.TestCase):
         for s in [sample(1), sample(3, "org/.."), dict(sample(3), groups=[])]:
             with self.assertRaises(ValueError):
                 edition(s, a)
+
+class ScheduleTests(unittest.TestCase):
+    def test_recovery_window(self):
+        from datetime import datetime
+        from tools.daily_due import due
+        yesterday = "2026-12-26T13:45:06+00:00"
+        for time, expected in [("06:42", False), ("06:43", True), ("18:23", True)]:
+            now = datetime.fromisoformat("2026-12-27T"+time+":00+00:00")
+            self.assertEqual(due(now, yesterday), expected)
+            self.assertFalse(due(now, "2026-12-27T06:45:00+00:00"))
+        self.assertFalse(due(datetime.fromisoformat("2026-12-28T00:02:00+00:00"), yesterday))
+        self.assertTrue(due(datetime.fromisoformat("2027-01-01T08:43:00+02:00"), yesterday))

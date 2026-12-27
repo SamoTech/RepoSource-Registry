@@ -44,3 +44,7 @@ Incomplete bands or an invalid timestamp stop publication. A push can arrive dur
 Use /data to compare the last collected timestamps and coverage. Countdown values use the viewer’s clock and point to the next scheduled UTC slot. Processing and queue time can delay publication. The weekly star bands are mutually exclusive and the daily selection may overlap the weekly index.
 
 Use /api/v1/daily.csv for the daily edition with spreadsheet formula prefixes escaped. The JSON endpoint retains the original string values. The two weekly download links point to GitHub raw files. The site regenerates /llms-full.txt from the edition metadata and documentation at build time. Use /llms.txt for the shorter directory.
+
+## Missed daily updates
+
+GitHub Actions schedules the primary collection at 06:43 UTC and checks again at 07:23, 09:23, 13:23 and 18:23 UTC. Schedule delivery can be delayed. Changes to the scheduler on main also trigger a check. Each run reads the current main branch under the same concurrency lock and skips collection before the primary slot or if a UTC edition already exists. Manual dispatch can still replace today's selection. No retry creates a separate deployment when the edition is already current.

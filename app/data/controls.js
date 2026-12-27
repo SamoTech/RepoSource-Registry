@@ -1,13 +1,17 @@
 "use client";
 import { useState, useEffect } from "react";
 import { nextRun } from "../../lib/schedule.mjs";
-export function Countdown({ weekly }) {
+export function Countdown({ weekly, published }) {
   const [now, set] = useState(null);
   useEffect(() => {
     set(Date.now());
     const timer = setInterval(() => set(Date.now()), 30000);
     return () => clearInterval(timer);
   }, []);
+  const latestSlot = now && new Date(nextRun(now, false).getTime() - 86400000);
+  if (!weekly && latestSlot && published.slice(0, 10) < latestSlot.toISOString().slice(0, 10)) {
+    return <span>Daily update pending · Showing the last successful edition</span>;
+  }
   const mins = now ? Math.ceil((nextRun(now, weekly) - now) / 60000) : 0;
   return (
     <span>
