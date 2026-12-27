@@ -54,7 +54,7 @@ export default function Editions() {
             </div>
             <div className="timing">
               <time dateTime={date}>Collected {formatDate(date)}</time>
-              <Countdown weekly={w} />
+              <Countdown weekly={w} published={date} />
             </div>
             <div className="actions">
               {["json", "csv"].map((ext) => (
