@@ -9,18 +9,18 @@ import {
   source,
 } from "../../lib/daily";
 import Link from "next/link";
+import { pageMeta } from "../../lib/metadata";
 const url = origin + "/daily";
 const title = "Daily GitHub discoveries by star count";
+const dailyMetadata = pageMeta("/daily", title, summary);
 export const metadata = {
-  title,
-  description: summary,
+  ...dailyMetadata,
   alternates: {
-    canonical: url,
+    ...dailyMetadata.alternates,
     types: { "application/json": origin + "/api/v1/daily" },
   },
-  openGraph: { title, url, description: summary, type: "website" },
-  twitter: { card: "summary", title, description: summary },
 };
+
 const questions = [
   [
     "How are repositories selected?",

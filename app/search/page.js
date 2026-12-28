@@ -1,20 +1,31 @@
-import { pageMeta } from "../../lib/metadata";
+import { pageMeta, repositoryPath } from "../../lib/metadata";
 import Link from "next/link";
 import { getStats, isSafeGithubUrl } from "../../lib/registry";
 
 import { registry, search, parseFilters } from "../../lib/discovery.mjs";
 export const dynamic = "force-dynamic";
 
+const defaultFilters = parseFilters({});
+
+function getFilters(params) {
+  try {
+    return parseFilters({ ...params, limit: 20 });
+  } catch {
+    return null;
+  }
+}
+
 export async function generateMetadata({ searchParams }) {
   const params = await searchParams;
-  const hasQuery = Object.keys(params).length > 0;
-  return {
-    ...pageMeta("/search", "Discover GitHub repositories",
-      "Search and filter the RepoSource Registry snapshot by repository, owner, language, category, topic, or star range."),
-    robots: hasQuery
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
-  };
+  const filters = getFilters(params);
+  const isLandingPage = filters && !params.with &&
+    Object.entries(defaultFilters).every(([field, value]) => filters[field] === value);
+  return pageMeta(
+    "/search",
+    "Discover GitHub repositories",
+    "Search and filter the RepoSource Registry snapshot by repository, owner, language, category, topic, or star range.",
+    { index: Boolean(isLandingPage) },
+  );
 }
 
 function starBandLabel(band) {
@@ -25,10 +36,8 @@ export default async function SearchPage({ searchParams }) {
   const params = await searchParams;
   const index = registry();
   const stats = getStats();
-  let filters;
-  try {
-    filters = parseFilters({ ...params, limit: 20 });
-  } catch {
+  const filters = getFilters(params);
+  if (!filters) {
     return (
       <div className="shell page">
         <h1>Invalid filters</h1>
@@ -199,13 +208,6 @@ export default async function SearchPage({ searchParams }) {
       </div>
       <div className="results">
         {results.map((repo) => {
-          const owner =
-            repo.owner || String(repo.full_name || "").split("/")[0];
-          const name =
-            repo.name ||
-            String(repo.full_name || "")
-              .split("/")
-              .pop();
           const stars = Number(repo.stars);
           return (
             <article
@@ -223,9 +225,9 @@ export default async function SearchPage({ searchParams }) {
                   </span>
                   <Link
                     prefetch={false}
-                    href={`/repo/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`}
+                    href={repositoryPath(repo)}
                   >
-                    <h2>{repo.full_name || `${owner}/${name}`}</h2>
+                    <h2>{repo.full_name}</h2>
                   </Link>
                 </div>
                 <span className="heat-tag">

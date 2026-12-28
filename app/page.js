@@ -1,5 +1,5 @@
 import { formatDate } from "./editions";
-import { pageMeta } from "../lib/metadata";
+import { pageMeta, repositoryPath } from "../lib/metadata";
 import { registry } from "../lib/discovery.mjs";
 import Link from "next/link";
 import { getStats } from "../lib/registry";
@@ -144,7 +144,7 @@ export default async function Home() {
               prefetch={false}
               className="mover"
               key={r.full_name}
-              href={"/repo/" + r.full_name}
+              href={repositoryPath(r)}
             >
               {r.full_name}
               <b>+{r.star_delta.toLocaleString("en-US")} ★</b>

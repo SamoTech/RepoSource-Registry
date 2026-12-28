@@ -4,8 +4,8 @@ import Link from "next/link";
 import "./globals.css";
 import "./theme.css";
 import { WebsiteStructuredData } from "./seo-schema";
+import { siteUrl } from "../lib/metadata";
 
-const siteUrl = "https://repo-source-registry.vercel.app";
 const githubBase = "https://github.com/SamoTech/RepoSource-Registry/blob/main/";
 const githubRepo = "https://github.com/SamoTech/RepoSource-Registry";
 const sponsorUrl = "https://github.com/sponsors/SamoTech";
@@ -18,23 +18,9 @@ export const metadata = {
   },
   description:
     "Open, machine-readable GitHub repository discovery data with documented provenance, schema, and reproducible snapshots.",
-  alternates: { canonical: siteUrl },
   verification: {
     google: "X1nxK0xQYEDawvMKfYbIV2WzUE-1vajOWhLT_SnAtGg",
   },
-  openGraph: {
-    title: "RepoSource Registry — Open GitHub Repository Discovery Data",
-    description: "Open, machine-readable GitHub repository discovery data.",
-    type: "website",
-    url: siteUrl,
-    siteName: "RepoSource Registry",
-  },
-  twitter: {
-    card: "summary",
-    title: "RepoSource Registry",
-    description: "Open GitHub repository discovery data.",
-  },
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }) {

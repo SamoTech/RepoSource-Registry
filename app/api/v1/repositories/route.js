@@ -11,7 +11,6 @@ export function GET(request) {
     return Response.json(search(index, Object.fromEntries(params)), {
       headers: {
         "Cache-Control": "public, max-age=300, s-maxage=3600",
-        "X-Robots-Tag": "noindex",
         "Access-Control-Allow-Origin": "*",
       },
     });

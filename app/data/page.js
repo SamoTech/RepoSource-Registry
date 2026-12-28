@@ -113,7 +113,9 @@ export default function DataPage() {
         <h2>Sources and documentation</h2>
         <p>
           Use the manifest to verify exports. For current project details,
-          follow the GitHub link in each record.
+          follow the GitHub link in each record. When citing this dataset, include
+          the edition’s collection timestamp, dataset version, schema version
+          and the file you used.
         </p>
         {resources.map(([name, desc, url]) => (
           <a key={name} href={url}>

@@ -1,7 +1,12 @@
-import { pageMeta } from "../../lib/metadata";
+import { pageMeta, repositoryPath } from "../../lib/metadata";
 import Link from "next/link";
 import { registry } from "../../lib/discovery.mjs";
-export const metadata = { ...pageMeta("/compare", "Compare repositories", "Compare two GitHub repositories by activity, stars, language, license and forks in the weekly snapshot."), robots: { index: false, follow: true } };
+export const metadata = pageMeta(
+  "/compare",
+  "Compare repositories",
+  "Compare two GitHub repositories by activity, stars, language, license and forks in the weekly snapshot.",
+  { index: false },
+);
 export default async function Compare({ searchParams }) {
   const p = await searchParams;
   const index = registry();
@@ -54,7 +59,7 @@ export default async function Compare({ searchParams }) {
               <th>Metric</th>
               {rows.map((r, i) => (
                 <th key={i}>
-                  <Link href={"/repo/" + r.full_name}>{r.full_name}</Link>
+                  <Link href={repositoryPath(r)}>{r.full_name}</Link>
                 </th>
               ))}
             </tr>
