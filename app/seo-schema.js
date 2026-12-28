@@ -1,3 +1,6 @@
+import dataset from "../dataset.json";
+import { siteUrl } from "../lib/metadata";
+
 function jsonLd(value) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
 }
@@ -8,13 +11,8 @@ export function WebsiteStructuredData() {
     "@type": "WebSite",
     name: "RepoSource Registry",
     description: "Open, machine-readable GitHub repository discovery data.",
-    url: "https://repo-source-registry.vercel.app/",
+    url: siteUrl,
     isAccessibleForFree: true,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://repo-source-registry.vercel.app/search?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
   };
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
@@ -26,9 +24,11 @@ export function DatasetStructuredData({ stats }) {
     "@type": "Dataset",
     name: "RepoSource Registry",
     description: "Open, machine-readable GitHub repository discovery data published as a documented, reproducible snapshot.",
-    url: "https://repo-source-registry.vercel.app/data",
-    version: "1.0.0",
+    url: siteUrl + "/data",
+    version: dataset.version,
     dateModified: stats.generated_at,
+    license: dataset.license,
+    isBasedOn: dataset.isBasedOn,
     keywords: [
       "GitHub repository dataset",
       "GitHub repository discovery",
@@ -36,16 +36,11 @@ export function DatasetStructuredData({ stats }) {
       "open source ecosystem dataset",
       "machine-readable repository data",
     ],
-    sameAs: "https://github.com/SamoTech/RepoSource-Registry",
-    distribution: {
+    sameAs: dataset.sameAs,
+    distribution: dataset.distribution.map((download) => ({
       "@type": "DataDownload",
-      encodingFormat: "application/json",
-      contentUrl: "https://raw.githubusercontent.com/SamoTech/RepoSource-Registry/main/data/repositories.json",
-    },
-    includedInDataCatalog: {
-      "@type": "DataCatalog",
-      name: "RepoSource Registry",
-    },
+      ...download,
+    })),
     isAccessibleForFree: true,
   };
 

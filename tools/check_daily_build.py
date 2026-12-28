@@ -34,4 +34,12 @@ assert "/api/v1/daily.csv" in hub and "/llms-full.txt" in hub
 export = (root / "api/v1/daily.csv.body").read_text(encoding="utf-8-sig")
 assert [r["id"] for r in csv.DictReader(io.StringIO(export))] == [str(r["id"]) for r in rows]
 assert "## Weekly index documentation" in reference
-print("Verified both edition timestamps, daily CSV order and full documentation")
+dataset = json.loads(Path("dataset.json").read_text())
+hub_graphs = [json.loads(text) for text in re.findall(r'<script type="application/ld\+json">(.*?)</script>', hub)]
+weekly_schema, = [graph for graph in hub_graphs if graph["@type"] == "Dataset" and graph["name"] == dataset["name"]]
+assert weekly_schema["dateModified"] == weekly["generated_at"]
+for field in ("version", "license", "isBasedOn"):
+    assert weekly_schema[field] == dataset[field], field
+assert all(download["@type"] == "DataDownload" and download["contentUrl"] in hub for download in weekly_schema["distribution"])
+assert [{key: download[key] for key in ("encodingFormat", "contentUrl")} for download in weekly_schema["distribution"]] == dataset["distribution"]
+print("Verified both editions, daily CSV order and weekly dataset provenance and downloads")

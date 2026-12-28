@@ -1,5 +1,5 @@
-import { pageMeta } from "../../../../lib/metadata";
-import {notFound} from "next/navigation";
+import { pageMeta, repositoryPath, siteUrl } from "../../../../lib/metadata";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getDataset, getStats, findRepository, isSafeGithubUrl } from "../../../../lib/registry";
 
@@ -7,19 +7,31 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { owner, name } = await params;
-  const dataset = await getDataset();
-  const repo = findRepository(dataset.repositories || [], owner, name);
-  const canonical = "/repo/" + (repo ? repo.full_name : [owner, name].map(encodeURIComponent).join("/"));
-  return repo
-    ? pageMeta(canonical, repo.full_name, (repo.description || `RepoSource Registry snapshot for ${repo.full_name}.`).slice(0, 180))
-    : { title: "Repository not found", description: "The repository is not present in the current RepoSource Registry snapshot.", alternates: { canonical }, robots: { index: false, follow: false } };
+  const dataset = getDataset();
+  const repo = findRepository(dataset.repositories, owner, name);
+  if (!repo) return { title: "Repository not found" };
+  return pageMeta(
+    repositoryPath(repo),
+    repo.full_name,
+    (repo.description || `RepoSource Registry snapshot for ${repo.full_name}.`).slice(0, 180),
+  );
 }
 
-export default async function RepositoryPage({ params }) {
+export default async function RepositoryPage({ params, searchParams }) {
   const { owner, name } = await params;
-  const [dataset, stats] = await Promise.all([getDataset(), getStats()]);
-  const repo = findRepository(dataset.repositories || [], owner, name);
+  const dataset = getDataset();
+  const repo = findRepository(dataset.repositories, owner, name);
   if (!repo) notFound();
+
+  const path = repositoryPath(repo);
+  if (owner !== repo.owner || name !== repo.name) {
+    const query = new URLSearchParams();
+    for (const [key, values] of Object.entries(await searchParams)) {
+      for (const value of [].concat(values)) query.append(key, value);
+    }
+    permanentRedirect(path + (query.size ? `?${query}` : ""));
+  }
+  const stats = getStats();
 
   const stars = Number(repo.stars);
   const facts = [
@@ -38,7 +50,7 @@ export default async function RepositoryPage({ params }) {
   return <div className="shell page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org", "@type": "WebPage",
-      url: "https://repo-source-registry.vercel.app/repo/" + repo.full_name,
+      url: siteUrl + path,
       name: repo.full_name, dateModified: stats.generated_at,
       isBasedOn: upstreamUrl || undefined,
       about: { "@type": "CreativeWork", name: repo.full_name, url: upstreamUrl || undefined,

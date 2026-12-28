@@ -8,6 +8,14 @@ const nextConfig = {
       },
     ];
   },
+  async headers() {
+    const headers = [{ key: "X-Robots-Tag", value: "noindex" }];
+    return [
+      { source: "/api/v1/:path*", headers },
+      { source: "/llms.txt", headers },
+      { source: "/llms-full.txt", headers },
+    ];
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   outputFileTracingIncludes: {
