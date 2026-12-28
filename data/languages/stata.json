@@ -10,10 +10,10 @@
       "html_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
       "api_url": "https://api.github.com/repos/brycewang-stanford/Auto-Empirical-Research-Skills",
       "description": "🔬 Agent skills for reproducible empirical research in 8 social sciences: 1,100+ skills in 78 audited collections, plus a map of 23,000+ skills in 119 repos. | 实证研究 AI Agent 技能库：78 个合集、1,100+ 个 skill，另附 119 个仓库、23,000+ skill 的生态地图。-- By CoPaper.AI from Stanford REAP, the team behind StatsPAI.",
-      "stars": 5665,
-      "forks": 626,
-      "watchers": 5665,
-      "open_issues": 3,
+      "stars": 5708,
+      "forks": 631,
+      "watchers": 5708,
+      "open_issues": 2,
       "primary_language": "Stata",
       "topics": [
         "academic-research",
@@ -40,14 +40,17 @@
       "archived": false,
       "fork": false,
       "created_at": "2026-04-03T06:31:20Z",
-      "updated_at": "2026-12-21T09:10:58Z",
-      "pushed_at": "2026-12-17T13:40:05Z",
-      "indexed_at": "2026-12-21T09:07:36Z",
+      "updated_at": "2026-12-28T09:58:00Z",
+      "pushed_at": "2026-12-27T06:39:40Z",
+      "indexed_at": "2026-12-28T09:56:43Z",
       "source": "github-public-api",
       "dataset_version": "1.0.0",
       "schema_version": "1.1.0",
-      "source_updated_at": "2026-12-21T09:10:58Z",
-      "categories": [],
+      "source_updated_at": "2026-12-28T09:58:00Z",
+      "categories": [
+        "ai-agents",
+        "education"
+      ],
       "popularity_band": "5k+",
       "activity_status": "active"
     }

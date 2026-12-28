@@ -2,13 +2,14 @@
   "dataset": "RepoSource Registry",
   "dataset_version": "1.0.0",
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-21T09:07:36Z",
+  "generated_at": "2026-12-28T09:56:43Z",
   "source": "github-public-api",
   "inclusion_policy": {
     "minimum_stars": 2000
   },
-  "repository_count": 34690,
+  "repository_count": 34836,
   "languages": [
+    "ABAP",
     "ActionScript",
     "Adblock Filter List",
     "AGS Script",
@@ -148,7 +149,6 @@
     "PlantUML",
     "PLpgSQL",
     "PLSQL",
-    "Pony",
     "PostScript",
     "PowerShell",
     "Processing",
@@ -196,7 +196,6 @@
     "TeX",
     "Text",
     "Thrift",
-    "Tree-sitter Query",
     "TSQL",
     "Twig",
     "TypeScript",
@@ -229,41 +228,69 @@
   ],
   "categories": [
     "ai",
+    "ai-agents",
+    "android",
+    "api",
+    "audio",
+    "automation",
+    "cloud",
+    "computer-vision",
+    "data-engineering",
+    "data-science",
     "database",
+    "design",
+    "desktop",
     "developer-tools",
     "devops",
+    "documentation",
+    "editors",
+    "education",
+    "embedded",
+    "games",
+    "ios",
+    "iot",
+    "mcp",
+    "mobile",
     "networking",
+    "nlp",
+    "observability",
+    "operating-systems",
+    "robotics",
     "security",
+    "self-hosted",
+    "testing",
+    "video",
+    "visualization",
     "web"
   ],
   "files": {
     "data/repositories.json": {
-      "bytes": 42367664,
-      "sha256": "32caba6b145264b81389f7337098cef609c0f8aa6543ace953aabf7be069e515"
+      "bytes": 42831104,
+      "sha256": "d082ade1a9aff79817f1d7c90668b9fe26b5b7abfcba846ec9dce1415c57f2c2"
     },
     "data/repositories.csv": {
-      "bytes": 19047714,
-      "sha256": "8f206c9d32f98783dc073eec0f0a4a3e65c0c2926569ada1c11253768a1a3ac6"
+      "bytes": 19306441,
+      "sha256": "e6b915ac87793c19f02c557497990fd69d03eabe1854ba67d9e849f80372955f"
     },
     "data/statistics.json": {
-      "bytes": 5094,
-      "sha256": "9ca422c029acdf4f7418f5a2e4699cfbd7ca4ba8a613d5cbbce98af3088c0d2f"
+      "bytes": 5659,
+      "sha256": "b74dd7d32f6245dea3c3043c80a6fdd61a258421dc297d71ece8498ca68b8d9b"
     },
     "data/changes.json": {
-      "bytes": 646446,
-      "sha256": "943dba0a8a61be6783e5cd989b58053085a35f4785a0b7d29d9668e35b1421ea"
+      "bytes": 683769,
+      "sha256": "3ede665112295ae64099ca0b65585c0f7408ba40e436eb58c4c7108762e8f271"
     },
     "data/sync.json": {
-      "bytes": 467,
-      "sha256": "24454edaf17bb018bfe182b8a1b185a28652046c9a15263e1b0803fef4545124"
+      "bytes": 465,
+      "sha256": "21b1db844c830461afe024b4cc95c8fdc8e1ca935b8ab11643a8dd6fdf0b752f"
     },
     "schema/repository.schema.json": {
       "bytes": 2063,
       "sha256": "7c8fd7d6c548c93bb5d37927002b441802642055685a7b55ff0af9d4f0d6f8e1"
     },
     "data/momentum.json": {
-      "bytes": 87287,
-      "sha256": "cf87cbd99f8ab433df8736473b8ba791342a7d9acf95c5d72e6080bf36fd5fbf"
+      "bytes": 88380,
+      "sha256": "c41a3559c729acf69739575564b90fbe66618cf9390229485318be7a065fa0bb"
     }
   }
 }
