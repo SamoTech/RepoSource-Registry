@@ -12,8 +12,8 @@ export async function generateMetadata({ params }) {
   if (!repo) return { title: "Repository not found" };
   return pageMeta(
     repositoryPath(repo),
-    repo.full_name,
-    (repo.description || `RepoSource Registry snapshot for ${repo.full_name}.`).slice(0, 180),
+    `${repo.full_name} — stars, language & activity`,
+    `${repo.full_name} on RepoSource: ${Number(repo.stars||0).toLocaleString()} stars, ${repo.primary_language||"language not declared"}. ${(repo.description||"").slice(0,110)}`.slice(0,180),
   );
 }
 

@@ -10,7 +10,7 @@ export const metadata = {
   ...pageMeta(
     "/",
     "Explore GitHub repositories by topic, growth and daily activity | RepoSource",
-    "Discover recently updated GitHub repositories daily, compare projects, and explore weekly star growth by language, topic and license.",
+    "Find trending GitHub repositories updated today — compare stars, language, license and weekly growth. Free open dataset, no sign-up.",
   ),
 };
 
