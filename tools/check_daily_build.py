@@ -11,7 +11,7 @@ rows = edition["items"]
 assert len(rows) == api["total"] == len({r["id"] for r in rows}) == len({r["full_name"].casefold() for r in rows})
 assert api["generated_at"] == edition["generated_at"]
 assert edition["generated_at"] in (root / "index.html").read_text()
-assert 'rel="canonical" href="https://repo-source-registry.vercel.app/daily"' in daily
+assert 'rel="canonical" href="https://ossama-hashim.cv/tools/repo-registry/daily"' in daily
 assert "noindex" not in daily
 graphs = [json.loads(text) for text in re.findall(r'<script type="application/ld\+json">(.*?)</script>', daily)]
 listing, = [node for graph in graphs for node in graph.get("@graph", []) if node["@type"] == "ItemList"]

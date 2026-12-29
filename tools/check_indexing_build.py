@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
-ORIGIN = "https://repo-source-registry.vercel.app"
+ORIGIN = "https://ossama-hashim.cv/tools/repo-registry"
 LANDINGS = ("/", "/daily", "/search", "/data", "/research", "/quality")
 
 
