@@ -18,6 +18,28 @@ export const metadata = {
   },
   description:
     "Open, machine-readable GitHub repository discovery data with documented provenance, schema, and reproducible snapshots.",
+  openGraph: {
+    type: "website",
+    siteName: "RepoSource Registry",
+    title: "RepoSource Registry — Open GitHub Repository Discovery Data",
+    description:
+      "Open, machine-readable GitHub repository discovery dataset covering 1,000+ repositories with provenance, daily editions, and momentum rankings.",
+    images: [
+      {
+        url: "https://ossama-hashim.cv/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "RepoSource Registry by Ossama Hashim (SamoTech)",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RepoSource Registry — Open GitHub Repository Discovery Data",
+    description:
+      "Open, machine-readable GitHub repository discovery dataset with daily editions and provenance.",
+    images: ["https://ossama-hashim.cv/og-image.jpg"],
+  },
   verification: {
     google: "X1nxK0xQYEDawvMKfYbIV2WzUE-1vajOWhLT_SnAtGg",
   },
@@ -79,6 +101,12 @@ export default function RootLayout({ children }) {
                 Open repository discovery data. GitHub remains the primary
                 source for current repository facts.
               </p>
+              <p style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
+                <strong>Free AI Companion:</strong>{" "}
+                <a href="https://ossama-hashim.cv/books/claude-skills-for-small-business/">
+                  Claude Skills for Small Business (60 Ready-to-Install SKILL.md Packages) →
+                </a>
+              </p>
               <span className="footer-status">
                 <i /> PUBLIC DATASET · MIT LICENSE
               </span>
@@ -91,6 +119,12 @@ export default function RootLayout({ children }) {
               <a href="/llms-full.txt">llms-full.txt</a>
               <Link href="/research">Research</Link>
               <Link href="/quality">Quality</Link>
+              <a href="https://ossama-hashim.cv/books/claude-skills-for-small-business/">
+                60 Free Claude Skills
+              </a>
+              <a href="https://ossama-hashim.cv/tools/policyforge/">
+                PolicyForge
+              </a>
               <a href={`${githubBase}docs/quickstart.md`} rel="noreferrer">
                 Quickstart
               </a>
