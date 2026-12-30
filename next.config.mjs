@@ -9,11 +9,22 @@ const nextConfig = {
     ];
   },
   async headers() {
-    const headers = [{ key: "X-Robots-Tag", value: "noindex" }];
+    const noindexHeaders = [{ key: "X-Robots-Tag", value: "noindex" }];
+    const edgeCacheHeaders = [
+      {
+        key: "Cache-Control",
+        value: "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    ];
     return [
-      { source: "/api/v1/:path*", headers },
-      { source: "/llms.txt", headers },
-      { source: "/llms-full.txt", headers },
+      { source: "/api/v1/:path*", headers: noindexHeaders },
+      { source: "/llms.txt", headers: noindexHeaders },
+      { source: "/llms-full.txt", headers: noindexHeaders },
+      { source: "/", headers: edgeCacheHeaders },
+      { source: "/daily", headers: edgeCacheHeaders },
+      { source: "/research", headers: edgeCacheHeaders },
+      { source: "/quality", headers: edgeCacheHeaders },
+      { source: "/repo/:path*", headers: edgeCacheHeaders },
     ];
   },
   poweredByHeader: false,
