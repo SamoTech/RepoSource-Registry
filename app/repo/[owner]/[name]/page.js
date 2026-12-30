@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getDataset, getStats, findRepository, isSafeGithubUrl } from "../../../../lib/registry";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }) {
   const { owner, name } = await params;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   );
 }
 
-export default async function RepositoryPage({ params, searchParams }) {
+export default async function RepositoryPage({ params }) {
   const { owner, name } = await params;
   const dataset = getDataset();
   const repo = findRepository(dataset.repositories, owner, name);
@@ -25,11 +25,7 @@ export default async function RepositoryPage({ params, searchParams }) {
 
   const path = repositoryPath(repo);
   if (owner !== repo.owner || name !== repo.name) {
-    const query = new URLSearchParams();
-    for (const [key, values] of Object.entries(await searchParams)) {
-      for (const value of [].concat(values)) query.append(key, value);
-    }
-    permanentRedirect(path + (query.size ? `?${query}` : ""));
+    permanentRedirect(path);
   }
   const stats = getStats();
 
