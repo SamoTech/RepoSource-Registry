@@ -6,6 +6,8 @@ import { getStats } from "../lib/registry";
 
 import { bands as dailyBands, items, stamp, updated } from "../lib/daily";
 
+export const revalidate = 3600;
+
 export const metadata = {
   ...pageMeta(
     "/",

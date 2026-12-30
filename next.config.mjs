@@ -25,6 +25,8 @@ const nextConfig = {
       { source: "/research", headers: edgeCacheHeaders },
       { source: "/quality", headers: edgeCacheHeaders },
       { source: "/repo/:path*", headers: edgeCacheHeaders },
+      { source: "/compare", headers: edgeCacheHeaders },
+      { source: "/search", headers: edgeCacheHeaders },
     ];
   },
   poweredByHeader: false,
