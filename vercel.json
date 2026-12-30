@@ -4,5 +4,18 @@
     "deploymentEnabled": {
       "fix/indexing-canonicals": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        { "type": "host", "value": "repo-source-registry.vercel.app" }
+      ],
+      "missing": [
+        { "type": "header", "key": "x-hub-proxy", "value": "ossama-hashim-cv-hub" }
+      ],
+      "destination": "https://ossama-hashim.cv/tools/repo-registry/$1",
+      "statusCode": 301
+    }
+  ]
 }
