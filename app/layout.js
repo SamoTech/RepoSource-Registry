@@ -26,7 +26,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body><script async src="https://www.googletagmanager.com/gtag/js?id=G-6B6XWGTTLT"></script><script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6B6XWGTTLT');`}} />
+      <body>
         <WebsiteStructuredData />
         <header className="site-header">
           <div className="shell nav">
