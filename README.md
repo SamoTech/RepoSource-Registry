@@ -195,7 +195,7 @@ The goal is semantic clarity and useful retrieval, not keyword stuffing.
 - Contribution guide: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - License: [`LICENSE`](LICENSE)
 
-Explore the [search portal](https://repo-source-registry.vercel.app/search) or read the [discovery guide](docs/discovery.md) for the JSON API, star changes, comparison and local MCP server.
+Explore the [search portal](https://ossama-hashim.cv/tools/repo-registry/search) or read the [discovery guide](docs/discovery.md) for the JSON API, star changes, comparison and local MCP server.
 
 ## License
 
