@@ -1,1 +1,3 @@
 /llm-full.txt /llms-full.txt 301
+/tools/repo-registry/ / 200
+/tools/repo-registry/* /:splat 200

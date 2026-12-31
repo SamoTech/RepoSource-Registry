@@ -1,25 +1,28 @@
 # Discover repositories
 
-Open `/search` on the running site. Try `/search?q=android+kotlin&status=active&sort=growth`. Pick two results to compare or visit `/compare?a=facebook/react&b=vuejs/core`.
+Use [discovery](https://ossama-hashim.cv/tools/repo-registry/search?q=android&status=active&sort=growth) to filter the weekly snapshot or [compare two projects](https://ossama-hashim.cv/tools/repo-registry/compare?a=facebook/react&b=vuejs/core).
 
-## Read-only API
+## Static JSON downloads
 
 ```sh
-curl 'http://localhost:3000/api/v1/repositories?language=C%2B%2B&minStars=5000&page=1&limit=10'
+curl 'https://ossama-hashim.cv/tools/repo-registry/api/v1/repositories'
+curl 'https://ossama-hashim.cv/tools/repo-registry/data/search-index.json'
 ```
 
-The response contains `generated_at`, `previous_at`, `total`, `page`, `limit` and `results`. Unknown or repeated keys and invalid ranges return HTTP 400. Each input accepts up to 160 characters.
+The first endpoint returns a fixed preview with `generated_at`, `previous_at`, `total`, `page`, `limit` and up to 20 `results`. Query parameters are ignored. For all entries use the second file's `records` array. Each entry includes `n` (full name), `l` (language), `s` (stars), `u` (GitHub URL) and `t` (topics).
+
+## Browser filters on /search
 
 | Parameter | Meaning |
 | --- | --- |
-| q | All words must occur across name, description, language, topics or categories |
+| q | Substring in name, description or a topic |
 | language | Prefer exact spelling to distinguish case variants. Use No declared language for missing values |
 | category, topic, license | One value per field. Use Unknown for a missing license |
 | status | all (default), maintained (all unarchived), active, inactive, unknown or archived |
 | minStars | Minimum inclusive from 0 to 100000000 |
 | new | Set to 1 for entries absent from the previous snapshot |
-| sort | stars (default), stars-asc, forks, recent, name, growth or balanced |
-| page, limit | Pages start at 1, up to 1000000. Default page size is 20, range 1–100 |
+| sort | stars (default), updated, growth or balanced |
+| page | Pages start at 1 and contain up to 20 records each |
 
 ## Reading the signals
 
