@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getStats } from "../../lib/registry";
 
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 export const metadata = { ...pageMeta("/quality", "Data quality and validation", "Snapshot-level quality metrics, validation signals, and limitations for RepoSource Registry.") };
 
 function pct(part, total) {

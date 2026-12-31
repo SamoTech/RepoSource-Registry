@@ -4,7 +4,7 @@ import { getStats } from "../../lib/registry";
 
 const githubBase = "https://github.com/SamoTech/RepoSource-Registry/blob/main/";
 
-export const revalidate = 3600;
+export const dynamic = "force-static";
 export const metadata = { ...pageMeta("/research", "Research and reproducibility", "Use RepoSource Registry snapshots for reproducible GitHub repository metadata analysis.") };
 
 export default async function ResearchPage() {
