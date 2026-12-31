@@ -3,7 +3,30 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getDataset, getStats, findRepository, isSafeGithubUrl } from "../../../../lib/registry";
 
-export const revalidate = 86400;
+export const dynamic = "force-static";
+
+import { registry as getDiscoveryRegistry } from "../../../../lib/discovery.mjs";
+
+export function generateStaticParams() {
+  const { records } = getDiscoveryRegistry();
+  const seen = new Set();
+  const out = [];
+  const add = (r) => {
+    if (!r || !r.owner || !r.name) return;
+    const k = `${r.owner}/${r.name}`.toLowerCase();
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push({ owner: String(r.owner), name: String(r.name) });
+  };
+  for (const r of records.filter((repo) => !repo.archived && repo.description?.trim()).slice(0, 1000)) {
+    add(r);
+  }
+  for (const r of records.filter((repo) => repo.star_delta > 0 && !repo.archived).sort((a, b) => b.star_delta - a.star_delta).slice(0, 20)) {
+    add(r);
+  }
+  return out;
+}
+
 
 export async function generateMetadata({ params }) {
   const { owner, name } = await params;
