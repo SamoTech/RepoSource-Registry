@@ -10,7 +10,7 @@ export default function sitemap() {
   const { records, generated_at: weekly } = registry();
   const latest = new Date(Math.max(Date.parse(weekly), Date.parse(updated)));
   return [
-    { url: siteUrl, lastModified: latest },
+    { url: `${siteUrl}/`, lastModified: latest },
     { url: `${siteUrl}/daily`, lastModified: updated },
     { url: `${siteUrl}/data`, lastModified: latest },
     { url: `${siteUrl}/research`, lastModified: weekly },
