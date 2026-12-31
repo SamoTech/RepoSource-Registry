@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { hubPath } from "../../lib/hub-path.mjs";
 import { nextRun } from "../../lib/schedule.mjs";
 export function Countdown({ weekly, published }) {
   const [now, set] = useState(null);
@@ -27,9 +28,7 @@ export function Countdown({ weekly, published }) {
   );
 }
 const presets = [
-  ["Python projects", "/api/v1/repositories?language=Python&limit=3"],
-  ["Star growth", "/api/v1/repositories?sort=growth&limit=3"],
-  ["New to the index", "/api/v1/repositories?new=1&limit=3"],
+  ["Weekly snapshot (first 20)", "/api/v1/repositories"],
   ["Daily discoveries", "/api/v1/daily"],
 ];
 export function Console() {
@@ -41,7 +40,7 @@ export function Console() {
   async function run() {
     loading(true);
     try {
-      const response = await fetch(path);
+      const response = await fetch(hubPath(path));
       if (!response.ok) throw Error();
       const data = await response.json();
       show(
@@ -95,7 +94,7 @@ export function Console() {
           className="button secondary"
           onClick={async () => {
             try {
-              await navigator.clipboard.writeText(location.origin + path);
+              await navigator.clipboard.writeText(location.origin + hubPath(path));
               copy("Copied");
             } catch {
               copy("Select the URL below");
@@ -110,7 +109,8 @@ export function Console() {
         <a href={path}>{path}</a>
       </p>
       <small>
-        Preview up to three records. Open the link for the full response.
+        Preview up to three records. These static files ignore query parameters.{" "}
+        <a href="/search">Filter the full snapshot</a> or <a href="/data/search-index.json">download its search index</a>.
       </small>
       <div aria-live="polite">{output && <pre>{output}</pre>}</div>
     </section>

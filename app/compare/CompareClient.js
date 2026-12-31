@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { hubPath } from "../../lib/hub-path.mjs";
 import Link from "next/link";
 
 function repoPath(r) {
@@ -16,22 +17,36 @@ function readPair() {
 }
 
 export default function CompareClient({ generatedAt, previousAt }) {
-  const [names, setNames] = useState(readPair);
+  const [names, setNames] = useState(["", ""]);
   const [byName, setByName] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+
   useEffect(() => {
     const onPop = () => setNames(readPair());
+    onPop();
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   useEffect(() => {
-    if (byName || (!names[0] && !names[1])) return;
+    if (byName || (!names[0] && !names[1])) {
+      setLoading(false);
+      setFailed(false);
+      return;
+    }
     let alive = true;
     setLoading(true);
-    fetch("/data/search-index.json")
-      .then((r) => r.json())
+    setFailed(false);
+    fetch(hubPath("/data/search-index.json"))
+      .then(async (r) => {
+        if (!r.ok) throw Error("Index unavailable");
+        const data = await r.json();
+        if (!Array.isArray(data?.records) || !data.records.length) throw Error("Invalid index");
+        return data;
+      })
       .then((d) => {
         if (!alive) return;
         const map = new Map();
@@ -39,9 +54,9 @@ export default function CompareClient({ generatedAt, previousAt }) {
         setByName(map);
         setLoading(false);
       })
-      .catch(() => { if (alive) setLoading(false); });
+      .catch(() => { if (alive) { setFailed(true); setLoading(false); } });
     return () => { alive = false; };
-  }, [byName, names]);
+  }, [byName, names, attempt]);
 
   const rows = useMemo(() => {
     if (!byName) return [null, null];
@@ -67,11 +82,12 @@ export default function CompareClient({ generatedAt, previousAt }) {
       <div className="section-kicker">COMPARE / {generatedAt.slice(0, 10)}</div>
       <h1>Side by side</h1>
       <p>Enter two full GitHub names, or pick a second project in discovery.</p>
-      <form className="filters pair" onSubmit={onSubmit}>
+      <form key={JSON.stringify(names)} className="filters pair" onSubmit={onSubmit}>
         <input required name="a" defaultValue={names[0]} maxLength={160} placeholder="owner/repository" aria-label="Repository 1" />
         <input required name="b" defaultValue={names[1]} maxLength={160} placeholder="owner/repository" aria-label="Repository 2" />
         <button type="submit">Compare</button>
       </form>
+      {failed && <p role="alert">Could not load the search index. <button type="button" onClick={() => retry((n) => n + 1)}>Try again</button></p>}
       <Link className="back" href={rows[0] ? "/search?with=" + encodeURIComponent(rows[0].n) : "/search"}>
         ← Choose in discovery
       </Link>

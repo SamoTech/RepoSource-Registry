@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { hubPath } from "../../lib/hub-path.mjs";
 import Link from "next/link";
 
 function repoPath(r) {
@@ -10,8 +11,8 @@ function safeGithub(u) {
   return typeof u === "string" && /^https:\/\/github\.com\//.test(u);
 }
 
-function readParams() {
-  if (typeof window === "undefined") {
+function readParams(initial = false) {
+  if (initial || typeof window === "undefined") {
     return { q: "", topic: "", language: "", category: "", minStars: "", license: "", status: "all", newOnly: "", sort: "stars", page: 1, withRepo: "" };
   }
   const sp = new URLSearchParams(window.location.search);
@@ -31,12 +32,16 @@ function readParams() {
 }
 
 export default function SearchClient({ initialResults, totalCount, generatedAt, previousAt, languages, categories }) {
-  const [filters, setFilters] = useState(readParams);
+  const [filters, setFilters] = useState(() => readParams(true));
   const [allRecords, setAllRecords] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+
   useEffect(() => {
     const onPop = () => setFilters(readParams());
+    onPop();
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -48,15 +53,25 @@ export default function SearchClient({ initialResults, totalCount, generatedAt, 
   );
 
   useEffect(() => {
-    if (allRecords || !hasActiveQuery) return;
+    if (allRecords || !hasActiveQuery) {
+      setLoading(false);
+      setFailed(false);
+      return;
+    }
     let alive = true;
     setLoading(true);
-    fetch("/data/search-index.json")
-      .then((r) => r.json())
+    setFailed(false);
+    fetch(hubPath("/data/search-index.json"))
+      .then(async (r) => {
+        if (!r.ok) throw Error("Index unavailable");
+        const data = await r.json();
+        if (!Array.isArray(data?.records) || !data.records.length) throw Error("Invalid index");
+        return data;
+      })
       .then((d) => { if (alive) { setAllRecords(d.records || []); setLoading(false); } })
-      .catch(() => { if (alive) setLoading(false); });
+      .catch(() => { if (alive) { setFailed(true); setLoading(false); } });
     return () => { alive = false; };
-  }, [allRecords, hasActiveQuery]);
+  }, [allRecords, hasActiveQuery, attempt]);
 
   const applyFilters = (next) => {
     const merged = { ...filters, ...next };
@@ -80,7 +95,7 @@ export default function SearchClient({ initialResults, totalCount, generatedAt, 
   };
 
   const { total, results } = useMemo(() => {
-    if (!allRecords) return { total: totalCount, results: initialResults };
+    if (!allRecords) return hasActiveQuery ? { total: 0, results: [] } : { total: totalCount, results: initialResults };
     const ql = filters.q.toLowerCase();
     const tl = filters.topic.toLowerCase();
     const ll = filters.license.toLowerCase();
@@ -104,7 +119,7 @@ export default function SearchClient({ initialResults, totalCount, generatedAt, 
     else arr = [...arr].sort((a, b) => b.s - a.s);
     const start = (filters.page - 1) * 20;
     return { total: arr.length, results: arr.slice(start, start + 20) };
-  }, [allRecords, filters, initialResults, totalCount]);
+  }, [allRecords, filters, initialResults, totalCount, hasActiveQuery]);
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -162,7 +177,7 @@ export default function SearchClient({ initialResults, totalCount, generatedAt, 
         <p>Comparing with <b>{filters.withRepo}</b>. Choose another project below.</p>
       )}
 
-      <form className="filters explore" onSubmit={onSubmit}>
+      <form key={JSON.stringify(filters)} className="filters explore" onSubmit={onSubmit}>
         <label className="filter-search">
           <span className="sr-only">Search text</span>
           <input name="q" maxLength={160} defaultValue={filters.q} placeholder="Name, owner, description, topic…" aria-label="Search repositories" />
@@ -198,9 +213,10 @@ export default function SearchClient({ initialResults, totalCount, generatedAt, 
         </select>
         <button type="submit">Apply filters</button>
       </form>
+      {failed && <p role="alert">Could not load the search index. <button type="button" onClick={() => retry((n) => n + 1)}>Try again</button></p>}
 
       <div className="results-toolbar">
-        <span>{loading ? "Loading full snapshot index…" : `${total.toLocaleString()} matching repositories (page ${filters.page})`}</span>
+        <span aria-live="polite">{failed ? "Search unavailable" : loading ? "Loading full snapshot index…" : `${total.toLocaleString()} matching repositories (page ${filters.page})`}</span>
         {hasActiveQuery && (
           <button type="button" className="upstream" onClick={() => applyFilters({ q: "", topic: "", language: "", category: "", minStars: "", license: "", status: "all", newOnly: "", sort: "stars", page: 1, withRepo: "" })}>
             Reset filters
@@ -259,7 +275,7 @@ export default function SearchClient({ initialResults, totalCount, generatedAt, 
         )}
       </div>
 
-      {!loading && !results.length && (
+      {!failed && !loading && !results.length && (
         <div className="empty-state">
           <span className="empty-code">NO_MATCH / 204</span>
           <h2>No repositories match these constraints.</h2>
