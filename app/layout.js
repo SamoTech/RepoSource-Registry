@@ -48,7 +48,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body><script dangerouslySetInnerHTML={{__html:`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;if(!window.__ohConsentDefault){window.__ohConsentDefault=1;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);try{if(localStorage.getItem('oh.hub.analytics.v1')==='yes')gtag('consent','update',{analytics_storage:'granted'});}catch(e){}}gtag('js',new Date());gtag('config','G-6B6XWGTTLT',{allow_google_signals:false,allow_ad_personalization_signals:false});`}} /><script async src="https://www.googletagmanager.com/gtag/js?id=G-6B6XWGTTLT"></script>
+      <body>
         <WebsiteStructuredData />
         <header className="site-header">
           <div className="shell nav">
@@ -107,6 +107,12 @@ export default function RootLayout({ children }) {
                   Claude Skills for Small Business (60 Ready-to-Install SKILL.md Packages) →
                 </a>
               </p>
+              <p style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
+                On the shared Hub, Google Analytics may send cookieless measurement
+                signals before you allow analytics cookies. Use the Hub analytics
+                choice to allow or withdraw cookie consent. The Registry does not
+                load a separate Google Analytics tag.
+              </p>
               <span className="footer-status">
                 <i /> PUBLIC DATASET · MIT LICENSE
               </span>
@@ -119,6 +125,7 @@ export default function RootLayout({ children }) {
               <a href="/llms-full.txt">llms-full.txt</a>
               <Link href="/research">Research</Link>
               <Link href="/quality">Quality</Link>
+              <a href="https://ossama-hashim.cv/privacy/">Privacy &amp; analytics</a>
               <a href="https://ossama-hashim.cv/books/claude-skills-for-small-business/">
                 60 Free Claude Skills
               </a>
