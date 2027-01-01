@@ -204,3 +204,7 @@ Project code and documentation are MIT licensed. Upstream repository metadata re
 ---
 
 **RepoSource Registry** · public repository discovery data with explicit provenance, validation, schema, and machine-readable distribution.
+
+## Hub integration
+
+[Hub governance and public route](HUB-INTEGRATION.md) · [Deployment](DEPLOYMENT.md) · [Recovery](RECOVERY.md)

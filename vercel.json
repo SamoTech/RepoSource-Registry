@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "fix/indexing-canonicals": false
+      "fix/indexing-canonicals": false,
+      "main": false,
+      "governance/**": false
     }
   },
   "redirects": [
