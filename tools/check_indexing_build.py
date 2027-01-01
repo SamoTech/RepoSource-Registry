@@ -131,7 +131,64 @@ def check(port):
     print(f"Verified {len(locs)} sitemap URLs, crawler metadata, redirects, 404s and machine-readable routes")
 
 
+def check_export(root):
+    """Check generated Pages files directly. Static exports cannot run next start."""
+    from datetime import datetime
+    from urllib.parse import unquote
+
+    snapshot = json.loads(Path("data/repositories.json").read_text())
+    daily = json.loads(Path("data/daily.json").read_text())["generated_at"]
+    weekly = snapshot["generated_at"]
+    latest = max(daily, weekly)
+    dates = {"/": latest, "/daily": daily, "/data": latest,
+             "/research": weekly, "/quality": weekly}
+    rows = [row for row in snapshot["repositories"]
+            if not row["archived"] and (row["description"] or "").strip()]
+    expected = {ORIGIN + path: stamp for path, stamp in dates.items()}
+    expected.update({ORIGIN + repo_path(row): None for row in rows[:1000]})
+    entries = ET.parse(root / "sitemap.xml").findall("{*}url")
+    assert len(entries) == len(expected)
+    assert {entry.findtext("{*}loc") for entry in entries} == set(expected)
+    for entry in entries:
+        url = entry.findtext("{*}loc")
+        stamp = entry.findtext("{*}lastmod")
+        if expected[url]:
+            # JavaScript Date serializes the source timestamp to milliseconds.
+            assert abs((datetime.fromisoformat(stamp) -
+                        datetime.fromisoformat(expected[url])).total_seconds()) < 0.001, url
+        else:
+            assert stamp is None, url
+        path = unquote(url[len(ORIGIN):])
+        file = root / ("index.html" if path == "/" else path[1:] + ".html")
+        tags = IndexingTags(file.read_text(encoding="utf-8"))
+        assert tags.canonicals == [public_url(path)], (url, tags.canonicals)
+        assert "noindex" not in tags.robots, url
+
+    rules = (root / "robots.txt").read_text().splitlines()
+    assert "Sitemap: " + ORIGIN + "/sitemap.xml" in rules
+    for slug in ("search", "compare", "404"):
+        tags = IndexingTags((root / (slug + ".html")).read_text(encoding="utf-8"))
+        assert "noindex" in tags.robots and not tags.canonicals, slug
+        if slug != "404":
+            assert "follow" in tags.robots and "Disallow: /" + slug in rules
+    assert not (root / "nonexistent-registry-route.html").exists()
+    blocks = (root / "_headers").read_text().strip().split("\n\n")
+    headers = {b.splitlines()[0]: {line.strip().lower() for line in b.splitlines()[1:]}
+               for b in blocks}
+    for path in ("api/v1/daily", "api/v1/daily.csv", "api/v1/repositories",
+                 "llms.txt", "llms-full.txt", "data/search-index.json"):
+        assert (root / path).stat().st_size > 0, path
+        assert "x-robots-tag: noindex" in headers["/" + path], path
+    redirects = (root / "_redirects").read_text().splitlines()
+    assert "/llm-full.txt /llms-full.txt 301" in redirects
+    assert "/tools/repo-registry/* /:splat 200" in redirects
+    print(f"Verified {len(entries)} exported sitemap pages, dates, indexing tags and Pages rules")
+
+
 def main():
+    if json.loads(Path(".next/required-server-files.json").read_text())["config"].get("output") == "export":
+        check_export(Path("out"))
+        return
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
