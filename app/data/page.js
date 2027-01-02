@@ -1,4 +1,5 @@
 import { pageMeta } from "../../lib/metadata";
+import { hubPath } from "../../lib/hub-path.mjs";
 import { DatasetStructuredData } from "../seo-schema";
 import stats from "../../data/statistics.json";
 import manifest from "../../data/manifest.json";
@@ -67,11 +68,15 @@ export default function DataPage() {
       "Star deltas aligned to weekly repository order.",
       "https://github.com/SamoTech/RepoSource-Registry/blob/main/data/momentum.json",
     ],
-    ["Agent guide", "Source links and interpretation guidance.", "/llms.txt"],
+    [
+      "Agent guide",
+      "Source links and interpretation guidance.",
+      hubPath("/llms.txt"),
+    ],
     [
       "Full reference",
       "Combined methodology, API examples and field definitions.",
-      "/llms-full.txt",
+      hubPath("/llms-full.txt"),
     ],
   ];
   const daily = {

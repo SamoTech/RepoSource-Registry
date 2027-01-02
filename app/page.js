@@ -1,4 +1,5 @@
 import { formatDate } from "./editions";
+import { hubPath } from "../lib/hub-path.mjs";
 import { pageMeta, repositoryPath } from "../lib/metadata";
 import { registry } from "../lib/discovery.mjs";
 import Link from "next/link";
@@ -44,7 +45,7 @@ export default async function Home() {
               Search {stats.repository_count.toLocaleString("en-US")}{" "}
               repositories, compare projects and track weekly star growth.
             </p>
-            <form className="filters quick" action="/search">
+            <form className="filters quick" action={hubPath("/search")}>
               <input
                 name="q"
                 aria-label="Search repositories"
@@ -115,8 +116,16 @@ export default async function Home() {
         </p>
         <ul className="daily-list">
           {dailyBands
-            .filter((b) => b.rows.length)
-            .map(({ min, label, rows: [r] }) => (
+            .map((b) => ({
+              ...b,
+              pick: b.rows.find(
+                (r) =>
+                  r.language != null &&
+                  !/https?:\/\//i.test(r.description || ""),
+              ),
+            }))
+            .filter((b) => b.pick)
+            .map(({ min, label, pick: r }) => (
               <li key={min}>
                 <small>{label} stars</small>
                 <a href={"https://github.com/" + r.full_name}>

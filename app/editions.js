@@ -2,6 +2,7 @@ import Link from "next/link";
 import stats from "../data/statistics.json";
 import manifest from "../data/manifest.json";
 import { bands, items, updated } from "../lib/daily";
+import { hubPath } from "../lib/hub-path.mjs";
 import { Countdown } from "./data/controls";
 const raw =
   "https://raw.githubusercontent.com/SamoTech/RepoSource-Registry/main/data/repositories.";
@@ -64,7 +65,7 @@ export default function Editions() {
                   href={
                     w
                       ? raw + ext
-                      : "/api/v1/daily" + (ext === "csv" ? ".csv" : "")
+                      : hubPath("/api/v1/daily" + (ext === "csv" ? ".csv" : ""))
                   }
                   download
                 >

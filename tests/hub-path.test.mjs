@@ -13,3 +13,10 @@ for (const page of ["/search", "/compare", "/data"]) {
     }
   });
 }
+
+test("Default SSR basePath matches /tools/repo-registry mount", () => {
+  assert.equal(hubPath("/llms.txt"), mount + "/llms.txt");
+  assert.equal(hubPath("/search"), mount + "/search");
+  assert.equal(hubPath(mount + "/llms.txt"), mount + "/llms.txt");
+  assert.equal(hubPath("https://example.com/a"), "https://example.com/a");
+});

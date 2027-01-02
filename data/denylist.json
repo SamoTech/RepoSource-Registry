@@ -1,0 +1,67 @@
+{
+  "repo_ids": [
+    1519922232,
+    568497369,
+    1509303712
+  ],
+  "owners": [
+    "destacalestari56",
+    "zeeekh35k"
+  ],
+  "full_names": [
+    "destacalestari56/wan-motion-review",
+    "liufuyou/EhViewer",
+    "zeeekh35k/deepseek-pojia"
+  ],
+  "blocked_patterns": [
+    "\\b(?:porn|porno|pornography|pornhub|xvideos|xnxx|xhamster|hentai|e-?hentai|ehviewer|exhentai|nsfw|onlyfans|camgirl|livecam|sexcam|sex\\s*cam|escort|erotica|deepnude|nudify|undress\\s*ai|javhd)\\b",
+    "\\b(?:xxx|milf|bdsm|fetish|nudes?)\\b",
+    "\\b(?:casino|gambling|sportsbook|slot\\s*machine|online\\s*slots?|baccarat|roulette|betting\\s*site|judi|slot\\s*gacor|togel)\\b",
+    "\\b(?:pojia|warez|keygen|cracked\\s*apk|mod\\s*apk|free\\s*robux|free\\s*vbucks|buy\\s*stars|buy\\s*followers)\\b"
+  ],
+  "blocked_substrings": [
+    "色情",
+    "成人视频",
+    "黄片",
+    "福利姬",
+    "约炮",
+    "裸聊",
+    "破解版",
+    "免费破解",
+    "博彩",
+    "时时彩",
+    "六合彩"
+  ],
+  "blocker_context_patterns": [
+    "\\b(?:hosts?\\s+files?|ad-?block(?:er|ing)?|blocklist|dns\\s*filter|content\\s*filter|porn-?filter|pornblocker|gambling-?filter)\\b"
+  ],
+  "spam_domains": [
+    "pornsamurai.com",
+    "pornhub.com",
+    "xvideos.com",
+    "xnxx.com",
+    "xhamster.com",
+    "onlyfans.com",
+    "chaturbate.com",
+    "stripchat.com"
+  ],
+  "spam_domain_tokens": [
+    "porn",
+    "hentai",
+    "xvideos",
+    "xnxx",
+    "xhamster",
+    "onlyfans",
+    "deepnude",
+    "nudify",
+    "casino",
+    "sportsbook",
+    "gambling",
+    "slotgacor"
+  ],
+  "eligibility": {
+    "min_repo_age_days": 14,
+    "zero_fork_star_threshold": 300,
+    "max_single_day_star_jump": 500
+  }
+}

@@ -16,9 +16,24 @@ def sample(session, cfg, now):
         }, cfg)
         if payload.get("incomplete_results") or not isinstance(payload.get("items"), list):
             raise RuntimeError("Incomplete scout response")
-        rows = [{"id": r["id"], "full_name": r["full_name"], "stars": r["stargazers_count"],
-                 "language": r.get("language"), "description": (r.get("description") or "")[:240], "pushed_at": r["pushed_at"], "html_url": r["html_url"]}
-                for r in payload["items"] if not r["archived"] and not r["fork"] and not r["private"]]
+        rows = [{
+            "id": r["id"],
+            "full_name": r["full_name"],
+            "stars": r["stargazers_count"],
+            "language": r.get("language"),
+            "description": (r.get("description") or "")[:240],
+            "pushed_at": r["pushed_at"],
+            "html_url": r["html_url"],
+            "topics": list(r.get("topics") or []),
+            "size": r.get("size"),
+            "forks_count": r.get("forks_count"),
+            "license": (
+                (r.get("license") or {}).get("spdx_id")
+                if isinstance(r.get("license"), dict)
+                else r.get("license")
+            ),
+            "created_at": r.get("created_at"),
+        } for r in payload["items"] if not r["archived"] and not r["fork"] and not r["private"]]
         groups.append({"query": query, "items": rows})
     return {"generated_at": now.isoformat(), "sample_per_band": 100, "groups": groups}
 
