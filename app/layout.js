@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 import "./theme.css";
 import { WebsiteStructuredData } from "./seo-schema";
+import { hubPath } from "../lib/hub-path.mjs";
 import { siteUrl } from "../lib/metadata";
 
 const githubBase = "https://github.com/SamoTech/RepoSource-Registry/blob/main/";
@@ -122,8 +123,8 @@ export default function RootLayout({ children }) {
               <Link href="/daily">Daily</Link>
               <Link href="/collections/mcp-and-ai-agents">MCP &amp; AI Agents</Link>
               <Link href="/data">Data hub</Link>
-              <a href="/llms.txt">llms.txt</a>
-              <a href="/llms-full.txt">llms-full.txt</a>
+              <a href={hubPath("/llms.txt")}>llms.txt</a>
+              <a href={hubPath("/llms-full.txt")}>llms-full.txt</a>
               <Link href="/research">Research</Link>
               <Link href="/quality">Quality</Link>
               <a href="https://ossama-hashim.cv/privacy/">Privacy &amp; analytics</a>

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { hubPath } from "../../lib/hub-path.mjs";
 import { nextRun } from "../../lib/schedule.mjs";
 export function Countdown({ weekly, published }) {
@@ -106,11 +107,12 @@ export function Console() {
       </div>
       <p>
         <b>GET </b>
-        <a href={path}>{path}</a>
+        <a href={hubPath(path)}>{path}</a>
       </p>
       <small>
         Preview up to three records. These static files ignore query parameters.{" "}
-        <a href="/search">Filter the full snapshot</a> or <a href="/data/search-index.json">download its search index</a>.
+        <Link href="/search">Filter the full snapshot</Link> or{" "}
+        <a href={hubPath("/data/search-index.json")}>download its search index</a>.
       </small>
       <div aria-live="polite">{output && <pre>{output}</pre>}</div>
     </section>

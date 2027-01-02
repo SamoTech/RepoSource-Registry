@@ -9,6 +9,7 @@ import {
   source,
 } from "../../lib/daily";
 import Link from "next/link";
+import { hubPath } from "../../lib/hub-path.mjs";
 import { pageMeta } from "../../lib/metadata";
 const url = origin + "/daily";
 const title = "Daily GitHub discoveries by star count";
@@ -88,8 +89,9 @@ export default function Daily() {
       <p className="lead small">{summary}</p>
       <p>
         Collected <time dateTime={updated}>{stamp}</time> ·{" "}
-        <a href={source}>Collection runs</a> · <a href="/api/v1/daily">JSON</a>{" "}
-        · <a href="/api/v1/daily.csv">CSV</a> ·{" "}
+        <a href={source}>Collection runs</a> ·{" "}
+        <a href={hubPath("/api/v1/daily")}>JSON</a> ·{" "}
+        <a href={hubPath("/api/v1/daily.csv")}>CSV</a> ·{" "}
         <Link href="/data">Data hub</Link>
       </p>
       <Filter count={items.length} />

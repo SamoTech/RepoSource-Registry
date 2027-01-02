@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
+import { hubPath } from "../../../lib/hub-path.mjs";
 import { pageMeta, repositoryPath, siteUrl } from "../../../lib/metadata";
 import { getStats } from "../../../lib/registry";
 
@@ -176,7 +177,7 @@ export default async function McpAndAiAgentsCollectionPage() {
         <a className="chip" href="#local-mcp-server">
           Local stdio MCP Server
         </a>
-        <a className="chip" href="/llms-full.txt">
+        <a className="chip" href={hubPath("/llms-full.txt")}>
           /llms-full.txt ↗
         </a>
       </div>
@@ -195,11 +196,11 @@ export default async function McpAndAiAgentsCollectionPage() {
           </p>
           <p>
             Need a single-file context pack for LLM prompts? Fetch{" "}
-            <a href="/llms-full.txt">
+            <a href={hubPath("/llms-full.txt")}>
               <code>/llms-full.txt</code>
             </a>{" "}
             or{" "}
-            <a href="/llms.txt">
+            <a href={hubPath("/llms.txt")}>
               <code>/llms.txt</code>
             </a>{" "}
             directly, or download raw snapshots from the{" "}
@@ -209,7 +210,7 @@ export default async function McpAndAiAgentsCollectionPage() {
             <Link className="button" href="/search?category=mcp">
               Search all MCP repos →
             </Link>
-            <a className="button secondary" href="/llms-full.txt">
+            <a className="button secondary" href={hubPath("/llms-full.txt")}>
               Open /llms-full.txt
             </a>
           </div>
@@ -272,7 +273,7 @@ ${mcpConfigSnippet}`}</code>
           <Link href="/data" className="button">
             Open data hub →
           </Link>
-          <a href="/llms-full.txt" className="button secondary">
+          <a href={hubPath("/llms-full.txt")} className="button secondary">
             /llms-full.txt
           </a>
         </div>
