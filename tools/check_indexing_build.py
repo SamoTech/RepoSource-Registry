@@ -41,7 +41,7 @@ def request(port, path, agent="Googlebot"):
 
 
 def public_url(path):
-    return ORIGIN if path == "/" else ORIGIN + path
+    return ORIGIN + "/" if path == "/" else ORIGIN + path
 
 
 def repo_path(row):
