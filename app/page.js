@@ -57,6 +57,9 @@ export default async function Home() {
               <Link href="/daily">
                 Daily picks <b>{items.length}</b>
               </Link>
+              <Link href="/collections/mcp-and-ai-agents">
+                MCP &amp; AI Agents
+              </Link>
               <Link href="/search?sort=growth">Rising stars ↗</Link>
               <Link href="/data">Get the data ↓</Link>
             </div>

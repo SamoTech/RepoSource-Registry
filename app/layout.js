@@ -17,13 +17,13 @@ export const metadata = {
     template: "%s · RepoSource Registry",
   },
   description:
-    "Open, machine-readable GitHub repository discovery data with documented provenance, schema, and reproducible snapshots.",
+    "34,836+ public GitHub repositories (2,000+ stars), daily editions, open JSON/CSV APIs & local MCP server.",
   openGraph: {
     type: "website",
     siteName: "RepoSource Registry",
     title: "RepoSource Registry — Open GitHub Repository Discovery Data",
     description:
-      "Open, machine-readable GitHub repository discovery dataset covering 1,000+ repositories with provenance, daily editions, and momentum rankings.",
+      "34,836+ public GitHub repositories (2,000+ stars), daily editions, open JSON/CSV APIs & local MCP server.",
     images: [
       {
         url: "https://ossama-hashim.cv/og-image.jpg",
@@ -37,7 +37,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "RepoSource Registry — Open GitHub Repository Discovery Data",
     description:
-      "Open, machine-readable GitHub repository discovery dataset with daily editions and provenance.",
+      "34,836+ public GitHub repositories (2,000+ stars), daily editions, open JSON/CSV APIs & local MCP server.",
     images: ["https://ossama-hashim.cv/og-image.jpg"],
   },
   verification: {
@@ -120,6 +120,7 @@ export default function RootLayout({ children }) {
             <div className="footer-links">
               <Link href="/search">Discover</Link>
               <Link href="/daily">Daily</Link>
+              <Link href="/collections/mcp-and-ai-agents">MCP &amp; AI Agents</Link>
               <Link href="/data">Data hub</Link>
               <a href="/llms.txt">llms.txt</a>
               <a href="/llms-full.txt">llms-full.txt</a>

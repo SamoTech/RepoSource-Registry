@@ -12,6 +12,7 @@ export default function sitemap() {
   return [
     { url: `${siteUrl}/`, lastModified: latest },
     { url: `${siteUrl}/daily`, lastModified: updated },
+    { url: `${siteUrl}/collections/mcp-and-ai-agents`, lastModified: weekly },
     { url: `${siteUrl}/data`, lastModified: latest },
     { url: `${siteUrl}/research`, lastModified: weekly },
     { url: `${siteUrl}/quality`, lastModified: weekly },

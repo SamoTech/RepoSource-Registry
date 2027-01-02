@@ -8,6 +8,7 @@ export default function Navigation() {
       {[
         ["/search", "Discover"],
         ["/daily", "Daily"],
+        ["/collections/mcp-and-ai-agents", "MCP & Agents"],
         ["/data", "Data hub"],
         ["/compare", "Compare"],
         ["/research", "Research"],
