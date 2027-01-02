@@ -10,9 +10,23 @@ export function WebsiteStructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "RepoSource Registry",
-    description: "Open, machine-readable GitHub repository discovery data.",
+    description:
+      "34,836+ public GitHub repositories (2,000+ stars), daily editions, open JSON/CSV APIs & local MCP server.",
     url: siteUrl,
     isAccessibleForFree: true,
+    publisher: {
+      "@type": "Person",
+      name: "Ossama Hashim",
+      url: "https://ossama-hashim.cv/",
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
   };
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;

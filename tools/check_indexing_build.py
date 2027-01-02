@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
 ORIGIN = "https://ossama-hashim.cv/tools/repo-registry"
-LANDINGS = ("/", "/daily", "/search", "/data", "/research", "/quality")
+LANDINGS = ("/", "/daily", "/collections/mcp-and-ai-agents", "/search", "/data", "/research", "/quality")
 
 
 class IndexingTags(HTMLParser):
@@ -66,8 +66,8 @@ def check(port):
     weekly = snapshot["generated_at"]
     daily = json.loads(Path("data/daily.json").read_text())["generated_at"]
     latest = max(daily, weekly)
-    dates = {"/": latest, "/daily": daily, "/search": weekly, "/data": latest,
-             "/research": weekly, "/quality": weekly}
+    dates = {"/": latest, "/daily": daily, "/collections/mcp-and-ai-agents": weekly,
+             "/search": weekly, "/data": latest, "/research": weekly, "/quality": weekly}
     for path, stamp in dates.items():
         assert lastmods[public_url(path)].replace(".000Z", "Z") == stamp, path
     assert all(lastmods[public_url(path)] is None for path in expected)
@@ -140,8 +140,8 @@ def check_export(root):
     daily = json.loads(Path("data/daily.json").read_text())["generated_at"]
     weekly = snapshot["generated_at"]
     latest = max(daily, weekly)
-    dates = {"/": latest, "/daily": daily, "/data": latest,
-             "/research": weekly, "/quality": weekly}
+    dates = {"/": latest, "/daily": daily, "/collections/mcp-and-ai-agents": weekly,
+             "/data": latest, "/research": weekly, "/quality": weekly}
     rows = [row for row in snapshot["repositories"]
             if not row["archived"] and (row["description"] or "").strip()]
     expected = {ORIGIN + path: stamp for path, stamp in dates.items()}
